@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Révisions ✨">
+<meta name="theme-color" content="#fff7fb">
+<title>Mes Révisions DFGSM2 ✨</title>
+<style>
+:root{
+  --bg:#fff7fb; --card:#ffffff; --ink:#1f2937; --muted:#6b7280; --line:#f1e4ee;
+  --red:#ef4444; --orange:#f97316; --amber:#f59e0b; --green:#10b981; --blue:#3b82f6; --violet:#8b5cf6; --pink:#ec4899; --teal:#14b8a6; --indigo:#6366f1;
+  --shadow:0 6px 20px rgba(236,72,153,.10), 0 2px 6px rgba(0,0,0,.05);
+  --r:20px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Rounded","Segoe UI",Roboto,sans-serif;font-size:16px;line-height:1.45}
+body{padding-bottom:calc(96px + env(safe-area-inset-bottom));min-height:100vh;
+  background:
+   radial-gradient(1200px 400px at -10% -5%, #ffe4f1 0%, transparent 60%),
+   radial-gradient(900px 400px at 110% 0%, #e0f2fe 0%, transparent 55%),
+   radial-gradient(900px 500px at 50% 110%, #ede9fe 0%, transparent 60%), var(--bg);
+  background-attachment:fixed}
+button{font:inherit;color:inherit;border:none;background:none;cursor:pointer}
+input,textarea,select{font:inherit;color:var(--ink)}
+.wrap{max-width:860px;margin:0 auto;padding:0 14px}
+
+/* ===== HEADER (titre en noir) ===== */
+header.top{padding:calc(14px + env(safe-area-inset-top)) 0 8px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand-logo{width:48px;height:48px;border-radius:16px;display:grid;place-items:center;font-size:26px;
+  background:conic-gradient(from 0deg,#ef4444,#f97316,#f59e0b,#10b981,#3b82f6,#8b5cf6,#ec4899,#ef4444);box-shadow:var(--shadow)}
+.brand-logo span{background:#fff;border-radius:12px;width:38px;height:38px;display:grid;place-items:center}
+.brand h1{margin:0;font-size:24px;font-weight:900;letter-spacing:-.02em;color:#000}
+.brand p{margin:2px 0 0;color:var(--muted);font-size:13.5px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;background:#fff;box-shadow:var(--shadow);font-size:13.5px;font-weight:700}
+.chip.g{background:#dcfce7;color:#065f46}.chip.o{background:#ffedd5;color:#9a3412}.chip.b{background:#dbeafe;color:#1e3a8a}.chip.p{background:#fce7f3;color:#9d174d}.chip.v{background:#ede9fe;color:#4c1d95}
+
+/* ===== CARTES ===== */
+.card{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:16px;margin:14px 0;position:relative;overflow:hidden}
+.card h2{margin:0 0 10px;font-size:19px;font-weight:900;letter-spacing:-.01em}
+.card h3{margin:14px 0 8px;font-size:16px;font-weight:800}
+.card .sub{color:var(--muted);font-size:13.5px;margin:-4px 0 10px}
+.band{border-radius:var(--r);padding:16px 18px;color:#fff;margin:14px 0;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.band h2{margin:0 0 4px;font-size:21px;font-weight:900}
+.band p{margin:0;opacity:.95;font-size:14.5px}
+.band::after{content:"";position:absolute;right:-30px;top:-30px;width:140px;height:140px;border-radius:50%;background:rgba(255,255,255,.15)}
+.g-sunrise{background:linear-gradient(135deg,#f97316,#ec4899)}
+.g-ocean{background:linear-gradient(135deg,#3b82f6,#14b8a6)}
+.g-grape{background:linear-gradient(135deg,#8b5cf6,#ec4899)}
+.g-mint{background:linear-gradient(135deg,#10b981,#14b8a6)}
+.g-fire{background:linear-gradient(135deg,#ef4444,#f59e0b)}
+.g-night{background:linear-gradient(135deg,#1e293b,#6366f1)}
+.g-rainbow{background:linear-gradient(120deg,#ef4444,#f97316,#f59e0b,#10b981,#3b82f6,#8b5cf6,#ec4899)}
+
+.box{border-radius:16px;padding:12px 14px;margin:10px 0;font-size:14.5px}
+.box b{font-weight:800}
+.box.warn{background:#fff1f2;color:#881337;border-left:6px solid #f43f5e}
+.box.tip{background:#ecfdf5;color:#064e3b;border-left:6px solid #10b981}
+.box.info{background:#eff6ff;color:#1e3a8a;border-left:6px solid #3b82f6}
+.box.link{background:#f5f3ff;color:#4c1d95;border-left:6px solid #8b5cf6}
+.box.gold{background:#fffbeb;color:#78350f;border-left:6px solid #f59e0b}
+.box ul{margin:6px 0 0 0;padding-left:18px}.box li{margin:3px 0}
+
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+@media(max-width:560px){.grid2{grid-template-columns:1fr}.grid3{grid-template-columns:1fr 1fr}}
+
+/* ===== BOUTONS ===== */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:11px 16px;border-radius:14px;font-weight:800;font-size:14.5px;background:#f3f4f6;transition:transform .12s, filter .12s;user-select:none}
+.btn:active{transform:scale(.96)}
+.btn.pri{background:linear-gradient(135deg,#ec4899,#8b5cf6);color:#fff;box-shadow:0 6px 16px rgba(139,92,246,.35)}
+.btn.go{background:linear-gradient(135deg,#10b981,#14b8a6);color:#fff}
+.btn.warm{background:linear-gradient(135deg,#f97316,#ef4444);color:#fff}
+.btn.blue{background:linear-gradient(135deg,#3b82f6,#6366f1);color:#fff}
+.btn.ghost{background:#fff;border:2px solid var(--line)}
+.btn.sm{padding:7px 11px;font-size:13px;border-radius:11px}
+.btn.full{width:100%}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row.sp{justify-content:space-between}
+
+/* ===== MATIÈRES ARC-EN-CIEL ===== */
+.subj-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(min-width:700px){.subj-grid{grid-template-columns:repeat(3,1fr)}}
+.subj{border-radius:22px;padding:16px;color:#fff;text-align:left;box-shadow:var(--shadow);position:relative;overflow:hidden;min-height:150px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .15s}
+.subj:active{transform:scale(.97)}
+.subj .em{font-size:34px;line-height:1}
+.subj .nm{font-weight:900;font-size:17px;margin-top:6px}
+.subj .mt{font-size:12.5px;opacity:.95;font-weight:600}
+.subj .bar{height:8px;background:rgba(255,255,255,.35);border-radius:99px;overflow:hidden;margin-top:8px}
+.subj .bar i{display:block;height:100%;background:#fff;border-radius:99px;transition:width .6s}
+.subj::before{content:"";position:absolute;right:-24px;bottom:-24px;width:96px;height:96px;border-radius:50%;background:rgba(255,255,255,.16)}
+.fear{position:absolute;top:12px;right:12px;font-size:11px;font-weight:800;background:rgba(255,255,255,.25);padding:3px 8px;border-radius:99px}
+
+/* Liste de cours */
+.course{display:flex;gap:10px;align-items:center;padding:11px 10px;border-radius:16px;background:#fff;margin:7px 0;border:2px solid var(--line);transition:background .2s}
+.course.done{background:#f0fdf4;border-color:#bbf7d0}
+.course.skip{opacity:.5}
+.pill{flex:0 0 auto;width:42px;height:42px;border-radius:14px;display:grid;place-items:center;font-size:20px;background:#f3f4f6;transition:transform .15s}
+.pill:active{transform:scale(.85)}
+.course .ct{flex:1;min-width:0}
+.course .ct b{display:block;font-size:14.5px;font-weight:800;line-height:1.25}
+.course .ct small{color:var(--muted);font-size:12px}
+.tag{display:inline-block;font-size:11px;font-weight:800;padding:2px 7px;border-radius:99px;margin:3px 4px 0 0}
+.t-seen{background:#e0f2fe;color:#075985}.t-new{background:#fef3c7;color:#92400e}.t-hot{background:#fee2e2;color:#991b1b}
+.t-prof{background:#ede9fe;color:#5b21b6}.t-ed{background:#dcfce7;color:#166534}.t-skip{background:#f3f4f6;color:#6b7280}.t-star{background:#fef9c3;color:#854d0e}
+.legend{display:flex;gap:8px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);margin:6px 0}
+
+/* ===== COACH : timeline ===== */
+.tl{position:relative;margin-left:8px;padding-left:22px;border-left:3px dashed #f5d0fe}
+.slot{position:relative;margin:10px 0;padding:12px 12px 12px 14px;border-radius:16px;background:#fff;border:2px solid var(--line)}
+.slot::before{content:"";position:absolute;left:-33px;top:16px;width:18px;height:18px;border-radius:50%;background:var(--c,#ec4899);border:4px solid #fff;box-shadow:0 0 0 2px var(--c,#ec4899)}
+.slot .hr{font-weight:900;font-size:13px;color:var(--c,#ec4899)}
+.slot .ttl{font-weight:800;font-size:15px;margin-top:2px}
+.slot .ds{font-size:13px;color:var(--muted)}
+.slot.done{background:#f0fdf4;border-color:#bbf7d0}
+.slot.pause{background:#fafafa;border-style:dashed}
+.slot .acts{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+
+/* Segmented */
+.seg{display:flex;background:#f3f4f6;border-radius:14px;padding:4px;gap:4px;flex-wrap:wrap}
+.seg button{flex:1;padding:9px 8px;border-radius:11px;font-weight:800;font-size:13px;min-width:80px}
+.seg button.on{background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.08);color:#be185d}
+
+/* ===== CALENDRIER ===== */
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.cal .dh{text-align:center;font-size:11.5px;font-weight:800;color:var(--muted)}
+.day{aspect-ratio:1/1.15;border-radius:14px;background:#fff;border:2px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:5px 2px;font-size:11px;position:relative;transition:transform .12s}
+.day:active{transform:scale(.94)}
+.day .n{font-weight:900;font-size:15px}
+.day .ic{font-size:14px;line-height:1}
+.day.today{border-color:#ec4899;box-shadow:0 0 0 3px #fbcfe8}
+.day.past{opacity:.55}
+.day.work{background:#e0f2fe}.day.off{background:#f3f4f6}.day.exam{background:linear-gradient(135deg,#fecaca,#fde68a)}.day.ann{background:#ede9fe}.day.half{background:#fef3c7}
+.day .dots{display:flex;gap:2px}.day .dots i{width:6px;height:6px;border-radius:50%}
+.day.empty{visibility:hidden}
+
+/* ===== TIMER ===== */
+.timer{display:grid;place-items:center;margin:8px auto 4px;position:relative;width:250px;height:250px}
+.timer svg{transform:rotate(-90deg)}
+.timer .tv{position:absolute;text-align:center}
+.timer .tv b{font-size:48px;font-weight:900;letter-spacing:-.03em;display:block;font-variant-numeric:tabular-nums}
+.timer .tv span{color:var(--muted);font-size:13px;font-weight:700}
+
+/* ===== BARRES ===== */
+.pbar{height:12px;border-radius:99px;background:#f3f4f6;overflow:hidden}
+.pbar i{display:block;height:100%;border-radius:99px;transition:width .7s cubic-bezier(.2,.8,.2,1)}
+.stat{border-radius:18px;padding:14px;text-align:center;color:#fff}
+.stat b{display:block;font-size:28px;font-weight:900}
+.stat span{font-size:12.5px;font-weight:700;opacity:.95}
+
+/* Checklist */
+.chk{display:flex;gap:10px;align-items:flex-start;padding:10px;border-radius:14px;background:#fff;border:2px solid var(--line);margin:7px 0}
+.chk .cb{flex:0 0 auto;width:28px;height:28px;border-radius:9px;border:3px solid #f9a8d4;display:grid;place-items:center;font-size:16px;font-weight:900;color:#fff}
+.chk.on .cb{background:#10b981;border-color:#10b981}
+.chk.on .tx{text-decoration:line-through;color:var(--muted)}
+.chk .tx{flex:1;font-size:14.5px}
+.chk .tx small{display:block;color:var(--muted);font-size:12.5px}
+.chk .del{color:#9ca3af;font-size:18px;padding:0 4px}
+
+/* Biblio */
+.lib{border-radius:18px;padding:14px;background:#fff;border:2px solid var(--line);margin:10px 0}
+.lib.best{border-color:#f472b6;box-shadow:0 0 0 4px #fce7f3}
+.lib h3{margin:0 0 4px}
+.lib .hrs{font-size:13px;color:var(--muted)}
+.badge{display:inline-block;padding:3px 9px;border-radius:99px;font-size:11.5px;font-weight:800;margin:4px 4px 0 0}
+.b-open{background:#dcfce7;color:#166534}.b-closed{background:#fee2e2;color:#991b1b}.b-free{background:#e0f2fe;color:#075985}.b-check{background:#fef3c7;color:#92400e}
+
+/* Prompts */
+.prompt{border-radius:18px;background:#fff;border:2px solid var(--line);margin:10px 0;overflow:hidden}
+.prompt .ph{padding:12px 14px;display:flex;gap:10px;align-items:center}
+.prompt .ph .e{font-size:26px}
+.prompt .ph b{display:block;font-weight:900}
+.prompt .ph small{color:var(--muted);font-size:12.5px}
+.prompt pre{white-space:pre-wrap;margin:0;padding:12px 14px;background:#faf5ff;font-family:inherit;font-size:13px;color:#3b0764;max-height:0;overflow:hidden;transition:max-height .3s, padding .3s;padding-top:0;padding-bottom:0}
+.prompt.open pre{max-height:2400px;padding-top:12px;padding-bottom:12px}
+
+/* ===== NAV BAS (défilante, beaucoup de rubriques) ===== */
+nav.bottom{position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(255,255,255,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+nav.bottom .scroller{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;max-width:900px;margin:0 auto}
+nav.bottom .scroller::-webkit-scrollbar{display:none}
+.nb{flex:0 0 auto;min-width:66px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 6px;border-radius:14px;font-size:10.5px;font-weight:800;color:var(--muted)}
+.nb .i{font-size:22px;line-height:1.1;transition:transform .2s}
+.nb.on{background:linear-gradient(135deg,#fce7f3,#ede9fe);color:#9d174d}
+.nb.on .i{transform:translateY(-2px) scale(1.12)}
+
+/* Vues */
+.view{display:none;animation:fade .3s ease}
+.view.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes pop{0%{transform:scale(.6);opacity:0}60%{transform:scale(1.08)}100%{transform:scale(1);opacity:1}}
+.pop{animation:pop .35s ease}
+
+/* Feuille modale */
+.sheet-bg{position:fixed;inset:0;background:rgba(17,24,39,.45);z-index:60;display:none}
+.sheet-bg.on{display:block;animation:fade .2s}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:61;background:#fff;border-radius:26px 26px 0 0;max-height:88vh;overflow-y:auto;padding:10px 16px calc(24px + env(safe-area-inset-bottom));transform:translateY(105%);transition:transform .28s cubic-bezier(.2,.8,.2,1);max-width:860px;margin:0 auto}
+.sheet.on{transform:none}
+.sheet .grab{width:46px;height:5px;border-radius:9px;background:#e5e7eb;margin:4px auto 10px}
+.sheet h2{margin:4px 0 8px;font-size:20px;font-weight:900}
+
+/* Toast */
+.toast{position:fixed;left:50%;bottom:calc(100px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(20px);background:#111827;color:#fff;padding:11px 18px;border-radius:14px;font-weight:700;font-size:14px;opacity:0;transition:all .25s;z-index:80;max-width:90vw;text-align:center}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:90}
+
+.muted{color:var(--muted)}.small{font-size:13px}.center{text-align:center}
+.hr{height:1px;background:var(--line);margin:12px 0}
+.kbd{font-weight:900;background:#fdf2f8;color:#9d174d;padding:1px 7px;border-radius:7px}
+textarea.in,input.in,select.in{width:100%;border:2px solid var(--line);border-radius:14px;padding:10px 12px;background:#fff;outline:none}
+textarea.in:focus,input.in:focus,select.in:focus{border-color:#f9a8d4}
+.quote{font-size:17px;font-weight:800;line-height:1.35}
+.emo-big{font-size:44px;line-height:1}
+.tbl{width:100%;border-collapse:separate;border-spacing:0 6px;font-size:13.5px}
+.tbl td,.tbl th{padding:8px 10px;text-align:left;background:#fff}
+.tbl th{background:#fdf2f8;color:#9d174d;font-weight:900}
+.tbl td:first-child,.tbl th:first-child{border-radius:12px 0 0 12px}
+.tbl td:last-child,.tbl th:last-child{border-radius:0 12px 12px 0}
+</style>
+</head>
+<body>
+<canvas id="confetti"></canvas>
+
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <div class="brand-logo"><span>🩺</span></div>
+      <div>
+        <h1>Mes Révisions DFGSM2 ✨</h1>
+        <p id="hello">UPEC · Partiels du 7 & 8 janvier · une étape à la fois 💪</p>
+      </div>
+    </div>
+    <div class="chips" id="topChips"></div>
+  </header>
+
+  <main>
+    <section class="view on" id="v-coach"></section>
+    <section class="view" id="v-matieres"></section>
+    <section class="view" id="v-planning"></section>
+    <section class="view" id="v-focus"></section>
+    <section class="view" id="v-annales"></section>
+    <section class="view" id="v-prompts"></section>
+    <section class="view" id="v-biblios"></section>
+    <section class="view" id="v-sport"></section>
+    <section class="view" id="v-memo"></section>
+    <section class="view" id="v-methode"></section>
+    <section class="view" id="v-stats"></section>
+    <section class="view" id="v-reglages"></section>
+  </main>
+</div>
+
+<nav class="bottom"><div class="scroller" id="nav"></div></nav>
+
+<div class="sheet-bg" id="sheetBg"></div>
+<div class="sheet" id="sheet"><div class="grab"></div><div id="sheetBody"></div></div>
+<div class="toast" id="toast"></div>
+
+<script type="1d20f333f30ab5099e3d0dfd-text/javascript">
+/* =========================================================
+   1. DONNÉES — toutes tes matières et tous tes cours
+   (titres repris de tes captures Drive + Cristolink)
+   seen:true = déjà vu pour le CC de mi-semestre (🔁 25 min)
+   seen:false = nouveau (🆕 50 min)
+   ========================================================= */
+
+const NAV = [
+  {id:"coach",    i:"🧭", t:"Aujourd'hui"},
+  {id:"matieres", i:"🌈", t:"Matières"},
+  {id:"planning", i:"🗓️", t:"Planning"},
+  {id:"focus",    i:"⏱️", t:"Focus"},
+  {id:"annales",  i:"🎯", t:"QCM & Annales"},
+  {id:"prompts",  i:"💬", t:"Prompts"},
+  {id:"biblios",  i:"📍", t:"Biblios"},
+  {id:"sport",    i:"🏋️", t:"Sport & vie"},
+  {id:"memo",     i:"📝", t:"Pense-bête"},
+  {id:"methode",  i:"🧠", t:"Méthode"},
+  {id:"stats",    i:"📊", t:"Progrès"},
+  {id:"reglages", i:"⚙️", t:"Réglages"}
+];
+
+/* Ordre de peur : 1 = fait le plus peur */
+const SUBJECTS = [
+ {
+  id:"semio", nm:"Sémiologie", em:"🩺", fear:1, kind:"peur",
+  grad:"linear-gradient(135deg,#ef4444,#f43f5e)", c:"#ef4444",
+  annales:"Annales qui retombent chaque année → à faire absolument.",
+  warn:[
+   "Tout tombe en janvier, y compris la <b>sémio pédiatrique (ED3)</b> et ce qui n'était pas au CC d'octobre.",
+   "La <b>neuro (CM2a, 2b, 2c + coma/confusion/épilepsie)</b> est le gros bloc vraiment nouveau à comprendre : ne la laisse pas pour la fin.",
+   "Les profs adorent : <b>Babinski, Glasgow, signes méningés (Kernig, Brudzinski), APIED, NYHA, L5 vs S1, épreuve des 3 verres</b>.",
+   "Sur Cristolink, il y a souvent vidéo + PDF : <b>prends le PDF</b> (et la ronéo)."
+  ],
+  method:[
+   "Pour chaque signe : <b>définition → comment on le cherche → ce qu'il oriente</b>. Pas plus.",
+   "Fais des tableaux « mécanique vs inflammatoire », « central vs périphérique », « libre vs conjuguée ».",
+   "Termine chaque cours par 10 QCM à cocher. La sémio s'apprend en se testant."
+  ],
+  links:[
+   "CM3b (examen pulmonaire) + ED2 (douleur thoracique) ↔ <b>Pneumo CM18-19</b>",
+   "CM4 (abdo) ↔ <b>Gastro CM5</b>",
+   "CM8 (hépatique) ↔ <b>Gastro CM12-13-14</b>",
+   "CM6 (splénomégalie) ↔ <b>Immuno CM1</b> (organes lymphoïdes)"
+  ],
+  courses:[
+   {id:"s1",  t:"CM1 · Abord de la sémiologie (interrogatoire, constantes, HTA, choc, malaise, hydratation)", k:"cm", seen:true},
+   {id:"s2a", t:"CM2a · Sémio neurologique : raisonnement, examen neuro, céphalées, syndrome pyramidal", k:"cm", seen:true, hot:true},
+   {id:"s2b", t:"CM2b · Sémio neurologique : sensibilité et motricité (ataxie, cérébelleux, vestibulaire, mouvements anormaux)", k:"cm", seen:true, hot:true},
+   {id:"s2c", t:"CM2c · Nerfs crâniens, signes méningés, fonctions supérieures", k:"cm", seen:true, hot:true},
+   {id:"s2d", t:"Coma, confusion & épilepsie (PDF prof Dr Musset / Pr Khellaf)", k:"prof", seen:true, hot:true},
+   {id:"s3a", t:"CM3a · Sémiologie cardiologique", k:"cm", seen:true},
+   {id:"s3b", t:"CM3b · Examen pulmonaire normal et pathologique (toux, hémoptysie, dyspnée)", k:"cm", seen:true, pair:"Pneumo CM18-19"},
+   {id:"sed2",t:"ED2 · Douleurs thoraciques (APIED)", k:"ed", seen:true},
+   {id:"s4",  t:"CM4 · Sémiologie abdominale (douleur, vomissements, diarrhée, constipation)", k:"cm", seen:true, pair:"Gastro CM5"},
+   {id:"s5",  t:"CM5 · Sémiologie rhumatologique (mécanique vs inflammatoire, lombosciatique L5/S1)", k:"cm", seen:true},
+   {id:"s6",  t:"CM6 · Fièvre, adénopathies, splénomégalie", k:"cm", seen:true},
+   {id:"s7",  t:"CM7 · Sémiologie de l'appareil urinaire (hématurie, dysurie, colique néphrétique)", k:"cm", seen:false},
+   {id:"s8",  t:"CM8 · Sémiologie hépatique (ictère, IHC, HTP)", k:"cm", seen:false, pair:"Gastro CM12-14"},
+   {id:"sed3",t:"ED3 · Sémiologie pédiatrique", k:"ed", seen:false}
+  ]
+ },
+ {
+  id:"gastro", nm:"Appareil digestif", em:"🍩", fear:2, kind:"peur",
+  grad:"linear-gradient(135deg,#f97316,#fb923c)", c:"#f97316",
+  annales:"Peu d'annales mais <b>beaucoup de schémas</b> : entraîne-toi à les refaire et à les légender.",
+  warn:[
+   "<b>Anatomie (CM2) : uniquement des SCHÉMAS</b> — ceux du PDF « Les fondamentaux de la pathologie digestive » + ceux des vidéos didactiques.",
+   "<b>Embryologie (CM3-4) : NON évaluée</b>. Lis-la pour comprendre, ne l'apprends pas.",
+   "<b>Histologie : tous les schémas</b> (PDF du Collège + vidéo de l'ED1). Savoir reconnaître œsophage (malpighien) vs estomac (glandulaire) à l'aveugle.",
+   "En rouge sur Cristolink : <b>toutes les notions des vidéos didactiques (et leurs PDF) tombent</b>. Mets leurs PDF dans ChatGPT.",
+   "Pas de ronéo pour <b>CM1, CM15 (pancréas), CM20</b> → utilise le PDF du prof."
+  ],
+  method:[
+   "Priorité 1 : <b>CM17 hémorragies, CM13 voies biliaires, CM15 pancréas, CM18 urgences, CM12 HTP</b>.",
+   "Pour chaque schéma : regarde 2 min → cache → redessine de mémoire en 3 min → corrige.",
+   "Retiens les algorithmes : ictère conjugué, diarrhée chronique (trou osmolaire > 50), hémorragie haute vs basse (angle de Treitz)."
+  ],
+  links:[
+   "CM5 ↔ <b>Sémio CM4</b> · CM12-14 ↔ <b>Sémio CM8</b>",
+   "CM15 pancréas ↔ <b>Nutri CM10</b> (histologie du pancréas) et <b>Nutri CM4</b> (diabète)",
+   "CM16 microbiote ↔ <b>Immuno CM12</b> (immunité muqueuse)",
+   "Radiologie (ED6) ↔ <b>Biopath ED8</b> (imagerie de l'abdomen)"
+  ],
+  courses:[
+   {id:"g1",  t:"CM1 · Introduction : l'histoire naturelle de votre dernier déjeuner", k:"prof", seen:true},
+   {id:"g2",  t:"CM2 · Anatomie de l'appareil digestif (SCHÉMAS)", k:"cm", seen:true, hot:true},
+   {id:"g34", t:"CM3-4 · Embryologie (non évaluée → lecture rapide seulement)", k:"prof", seen:true, skip:true},
+   {id:"ged1",t:"ED1 · Introduction à l'histologie digestive (SCHÉMAS)", k:"ed", seen:true, hot:true},
+   {id:"g5",  t:"CM5 · Examen clinique de l'abdomen, douleur abdominale", k:"cm", seen:true, pair:"Sémio CM4"},
+   {id:"g6",  t:"CM6 · Motricité digestive : les mouvements d'eau de la bouche à l'anus", k:"cm", seen:false},
+   {id:"g7",  t:"CM7 · La digestion normale et syndrome de malabsorption", k:"cm", seen:true},
+   {id:"g8",  t:"CM8 · Syndrome diarrhéique", k:"cm", seen:true},
+   {id:"ged2",t:"ED2 · Diarrhée chronique (trou osmolaire)", k:"ed", seen:false},
+   {id:"g9",  t:"CM9 · Œsophage : sténoses, achalasie, diagnostic différentiel", k:"cm", seen:false},
+   {id:"g10", t:"CM10 · Sémiologie gastro-duodénale : gastrite, ulcère et cancer", k:"cm", seen:false},
+   {id:"g11", t:"CM11 · Physiologie hépatique", k:"cm", seen:false},
+   {id:"g12", t:"CM12 · Sémiologie hépatique (cholestase, IHC, HTP)", k:"cm", seen:false, hot:true, pair:"Sémio CM8"},
+   {id:"g13", t:"CM13 · Sémiologie hépatique : lithiase biliaire, cholécystite, angiocholite", k:"cm", seen:true, hot:true},
+   {id:"g14", t:"CM14 · Ictère par rétention", k:"cm", seen:true},
+   {id:"ged6",t:"ED6 · Syndromes de cholestase et de cytolyse", k:"ed", seen:false},
+   {id:"g15", t:"CM15 · Pancréas (pancréatite aiguë / chronique)", k:"prof", seen:false, hot:true},
+   {id:"g16", t:"CM16 · Microbiote et immunité intestinale", k:"cm", seen:false},
+   {id:"g17", t:"CM17 · Hémorragies digestives", k:"cm", seen:false, hot:true},
+   {id:"g18", t:"CM18 · Syndrome occlusif, syndrome péritonéal et appendicite", k:"cm", seen:false, hot:true},
+   {id:"g19", t:"CM19 · Médicaments antisécrétoires, antiacides et protecteurs de la muqueuse", k:"cm", seen:false},
+   {id:"g20", t:"CM20 · Pharmacologie du transit (PDF prof)", k:"prof", seen:false},
+   {id:"grad",t:"Radiologie digestive (ED radiologie Cristolink)", k:"ed", seen:false}
+  ]
+ },
+ {
+  id:"pneumo", nm:"Appareil respiratoire", em:"🫁", fear:3, kind:"peur",
+  grad:"linear-gradient(135deg,#f59e0b,#eab308)", c:"#d97706",
+  annales:"Annales qui retombent <b>chaque année</b> → beaucoup de points faciles. 45 QCM à l'examen.",
+  warn:[
+   "<b>Valeurs normales et chiffres</b> = favoris des QCM (PaO2, PaCO2, pH, HCO3-, VEMS/CV…).",
+   "Les <b>Items 188 (asthme), 206 (épanchement pleural) et 359 (DRA)</b> sont des cours à part entière.",
+   "Pas de ronéo pour <b>VADS & sinus</b> et <b>pneumothorax</b> → PDF du prof.",
+   "Le polycopié de l'UE reprend tout : en cas de doute sur une ronéo, c'est lui la référence."
+  ],
+  method:[
+   "Fais le bloc <b>hypoxémie → hypercapnie → mécanismes</b> (CM7-8-9) d'un seul coup, c'est la même logique.",
+   "Gaz du sang : apprends la méthode en 4 étapes (pH → PaCO2 → HCO3- → compensation) et fais 5 exercices.",
+   "EFR : retiens trois profils (obstructif, restrictif, mixte) avec leurs chiffres."
+  ],
+  links:[
+   "CM18-19 ↔ <b>Sémio CM3b + ED2</b>",
+   "CM11A/B, CM12 imagerie ↔ <b>Biopath ED9</b> (imagerie cœur-thorax)",
+   "CM10 acido-basique ↔ <b>Nutri CM2</b> (régulation métabolique)"
+  ],
+  courses:[
+   {id:"p1",  t:"CM1 · Appareil respiratoire (anatomie)", k:"cm", seen:true},
+   {id:"pv",  t:"Anatomie des VADS et examen des sinus (PDF prof)", k:"prof", seen:true},
+   {id:"p2",  t:"CM2 · Histologie de l'appareil respiratoire", k:"cm", seen:true},
+   {id:"ped3",t:"ED3 · Histologie de l'appareil respiratoire", k:"ed", seen:true},
+   {id:"p3",  t:"CM3 · La ventilation pulmonaire", k:"cm", seen:true},
+   {id:"p4",  t:"CM4 · Les échanges gazeux", k:"cm", seen:true},
+   {id:"p5",  t:"CM5 · Diffusion pulmonaire des gaz", k:"cm", seen:true},
+   {id:"p6",  t:"CM6 · Transport des gaz", k:"cm", seen:true},
+   {id:"p7",  t:"CM7 · Comprendre l'hypoxémie", k:"cm", seen:true, hot:true},
+   {id:"p8",  t:"CM8 · Comprendre l'hypercapnie", k:"cm", seen:true, hot:true},
+   {id:"p9",  t:"CM9 · Mécanisme des hypoxémies", k:"cm", seen:true, hot:true},
+   {id:"p10", t:"CM10 · Équilibre acido-basique", k:"cm", seen:true, hot:true},
+   {id:"ped1",t:"ED1 · Hématose & équilibre acide-base", k:"ed", seen:true},
+   {id:"p11a",t:"CM11A · Imagerie pleuropulmonaire normale et pathologique (radio du thorax)", k:"cm", seen:true},
+   {id:"p11b",t:"CM11B · Imagerie pleuro-pulmonaire : syndromes thoraciques", k:"cm", seen:true},
+   {id:"p12", t:"CM12 · Imagerie du médiastin", k:"cm", seen:true},
+   {id:"p13", t:"CM13 · Contrôle de la ventilation", k:"cm", seen:false},
+   {id:"p14", t:"CM14 · Exploration du sommeil", k:"cm", seen:false},
+   {id:"p15", t:"CM15 · Explorations fonctionnelles respiratoires (EFR)", k:"cm", seen:false, hot:true},
+   {id:"p16", t:"CM16 · Mécanique respiratoire (résistance, compliance)", k:"cm", seen:false},
+   {id:"ped4",t:"ED4 · Physiologie respiratoire", k:"ed", seen:false},
+   {id:"p17", t:"CM17 · Physiopathologie des atteintes pleurales", k:"cm", seen:false},
+   {id:"ppnx",t:"Pneumothorax (PDF prof / item du Collège)", k:"prof", seen:false},
+   {id:"pi206",t:"Item 206 · Épanchement pleural liquidien", k:"item", seen:false, hot:true},
+   {id:"p18", t:"CM18 · Signes fonctionnels respiratoires (dyspnée, toux, expectoration, hémoptysie)", k:"cm", seen:false, pair:"Sémio CM3b"},
+   {id:"p19", t:"CM19 · Signes physiques respi et sémio de la détresse respiratoire aiguë", k:"cm", seen:false},
+   {id:"pi359",t:"Item 359 · Détresse respiratoire aiguë", k:"item", seen:false, hot:true},
+   {id:"ped5",t:"ED5 · Sémiologie respiratoire", k:"ed", seen:false},
+   {id:"p20", t:"CM20 · Exploration invasive en pneumologie (fibroscopie, LBA)", k:"cm", seen:false},
+   {id:"pi188",t:"Item 188 · Asthme, rhinite", k:"item", seen:false, hot:true}
+  ]
+ },
+ {
+  id:"biopath", nm:"Biopath · Imagerie", em:"🩻", fear:4, kind:"plaisir",
+  grad:"linear-gradient(135deg,#10b981,#22c55e)", c:"#059669",
+  annales:"C'est <b>du cours</b> : lis bien chaque CM avec son ED. Tu as eu 14 au CC → tu as la méthode.",
+  warn:[
+   "Révise chaque <b>CM avec son ED juste après</b> (écho, RX/TDM, IRM, médecine nucléaire).",
+   "Pièges classiques : <b>quelle technique irradie ou non</b>, contre-indications IRM, produits de contraste (iode vs gadolinium), radioprotection.",
+   "ED5 à ED9 (ostéo-articulaire, radioprotection, neuro, abdomen, cœur-thorax) sont <b>nouveaux</b> : à faire en entier."
+  ],
+  method:[
+   "Tableau unique à construire : <b>technique · principe physique · irradiant ? · indications · contre-indications</b>.",
+   "Pour l'imagerie d'organe : apprends à décrire une image en 3 étapes (technique → qualité → anomalies)."
+  ],
+  links:[
+   "ED8 abdomen ↔ <b>Gastro</b> (radiologie, occlusion, pancréatite)",
+   "ED9 cœur-thorax ↔ <b>Pneumo CM11A/B, CM12</b>",
+   "ED4 médecine nucléaire ↔ <b>CM3b TEP + CM4 scintigraphie</b>"
+  ],
+  courses:[
+   {id:"b1",  t:"CM1 · Les ultrasons", k:"cm", seen:true},
+   {id:"bed1",t:"ED1 · Échographie", k:"ed", seen:true},
+   {id:"b2",  t:"CM2 · Rayons X", k:"cm", seen:true},
+   {id:"bed2",t:"ED2 · Rayons X, TDM et produits de contraste", k:"ed", seen:true},
+   {id:"b3a", t:"CM3a · IRM", k:"cm", seen:true},
+   {id:"bed3",t:"ED3 · Scanner et IRM", k:"ed", seen:true},
+   {id:"b3b", t:"CM3b · La tomographie par émission de positons (TEP)", k:"cm", seen:true},
+   {id:"b4",  t:"CM4 · Scintigraphie (médecine nucléaire)", k:"cm", seen:true},
+   {id:"bed4",t:"ED4 · Médecine nucléaire", k:"ed", seen:true},
+   {id:"b3c", t:"CM3c · Radiothérapie", k:"cm", seen:false},
+   {id:"bed6",t:"ED6 · Radioprotection", k:"ed", seen:false, hot:true},
+   {id:"bed5",t:"ED5 · Bases de l'imagerie ostéo-articulaire", k:"ed", seen:false},
+   {id:"bed7",t:"ED7 · Neuroradiologie", k:"ed", seen:false},
+   {id:"bed8",t:"ED8 · Imagerie de l'abdomen", k:"ed", seen:false},
+   {id:"bed9",t:"ED9 · Imagerie cœur-thorax", k:"ed", seen:false}
+  ]
+ },
+ {
+  id:"immuno", nm:"Immunologie", em:"🛡️", fear:5, kind:"plaisir",
+  grad:"linear-gradient(135deg,#3b82f6,#6366f1)", c:"#3b82f6",
+  annales:"Épreuve : <b>30 QCM dont ~10 QRU</b> (une seule bonne réponse) → lis bien chaque consigne.",
+  warn:[
+   "<b>CM1 à 8 déjà vus</b> pour le CC (jusqu'aux cellules dendritiques) → réactivation rapide.",
+   "<b>CM9 à 14 jamais vus</b> → c'est là qu'il y a le plus de points à gagner.",
+   "<b>CM14 (2 h) fait la synthèse de tout</b> → garde-le pour la fin. Pas de ronéo pour lui : PDF du prof.",
+   "Le CM11 est en deux parties : <b>11a ontogénie B</b> et <b>11b activation B</b>."
+  ],
+  method:[
+   "Pour chaque cellule : <b>où elle naît → comment elle s'active → ce qu'elle fait → comment elle s'arrête</b>.",
+   "Les ronéos <b>ED2 et ED3</b> sont d'excellentes fiches de synthèse pour la fin."
+  ],
+  links:[
+   "CM12 immunité muqueuse ↔ <b>Gastro CM16</b> (microbiote)",
+   "CM7 inflammation ↔ <b>Nutri CM8</b> (profil protéique, CRP)",
+   "CM1 organes lymphoïdes ↔ <b>Sémio CM6</b> (adénopathies, rate)"
+  ],
+  courses:[
+   {id:"i1",  t:"CM1 (A+B) · Structure et organisation du système immunitaire", k:"cm", seen:true},
+   {id:"i2",  t:"CM2 · Complexe majeur d'histocompatibilité humain (HLA)", k:"cm", seen:true},
+   {id:"i3",  t:"CM3 · Origine, différenciation et répertoire lymphocytaire T", k:"cm", seen:true},
+   {id:"i4",  t:"CM4 · Notion d'antigène et immunorécepteurs", k:"cm", seen:true},
+   {id:"i5",  t:"CM5 · Les immunoglobulines : reconnaissance et fonctions", k:"cm", seen:true},
+   {id:"i6",  t:"CM6 · Les récepteurs innés solubles et membranaires", k:"cm", seen:true},
+   {id:"i7",  t:"CM7 · La réaction inflammatoire", k:"cm", seen:true},
+   {id:"i8",  t:"CM8 · Les cellules dendritiques", k:"cm", seen:true},
+   {id:"ied2",t:"ED2 · Synthèse des cours 1 à 8 (fiche bilan)", k:"ed", seen:true},
+   {id:"i9",  t:"CM9 · Les sous-populations lymphocytaires T CD4+ (Th1, Th2, Th17, Treg)", k:"cm", seen:false, hot:true},
+   {id:"i10", t:"CM10 · Les lymphocytes cytotoxiques (NK et T CD8+)", k:"cm", seen:false, hot:true},
+   {id:"i11a",t:"CM11a · Lymphopoïèse B : ontogénie B indépendante de l'antigène", k:"cm", seen:false},
+   {id:"i11b",t:"CM11b · Activation B", k:"cm", seen:false},
+   {id:"i12", t:"CM12 · Immunité muqueuse", k:"cm", seen:false},
+   {id:"i13", t:"CM13 · Tolérance immunitaire centrale et périphérique", k:"cm", seen:false, hot:true},
+   {id:"i14", t:"CM14 · Réponses aux pathogènes, immunité anti-infectieuse (2 h, PDF prof)", k:"prof", seen:false, hot:true},
+   {id:"ied3",t:"ED3 · Synthèse de tout le programme (fiche bilan)", k:"ed", seen:false}
+  ]
+ },
+ {
+  id:"nutri", nm:"Nutrition", em:"🥗", fear:6, kind:"plaisir",
+  grad:"linear-gradient(135deg,#a855f7,#ec4899)", c:"#a855f7",
+  annales:"Les annales <b>retombent toute l'année</b> → et il y a le <b>corrigé examen 2024 (S. Loric)</b> à faire dès le début.",
+  warn:[
+   "Fais le <b>corrigé 2024</b> après les 2-3 premiers cours pour voir comment les profs posent leurs questions.",
+   "Piège classique : l'<b>albumine reflète la sévérité, pas le diagnostic</b> de dénutrition.",
+   "Retiens les <b>seuils</b> : IMC, perte de poids (5 % en 1 mois, 10 % en 6 mois), critères de dénutrition.",
+   "Pharmaco : <b>statines (CPK, transaminases), metformine, GLP-1, DPP-4, SGLT2</b>."
+  ],
+  method:[
+   "Tu l'as déjà vue l'an dernier : <b>matière plaisir de l'après-midi</b>, quand tu fatigues.",
+   "Pour chaque pathologie : <b>définition chiffrée → mécanisme → diagnostic → traitement</b>."
+  ],
+  links:[
+   "CM10 pancréas ↔ <b>Gastro CM15</b>",
+   "CM8 profil protéique ↔ <b>Immuno CM7</b> (inflammation)",
+   "CM4 diabète + CM12 antidiabétiques : fais-les le même jour",
+   "CM13 dyslipidémies + CM11 hypolipémiants : fais-les le même jour"
+  ],
+  courses:[
+   {id:"n1",  t:"CM1 · Métabolisme martial (fer, anémies)", k:"cm", seen:false},
+   {id:"n2",  t:"CM2 · Régulation métabolique (insuline, glucagon, ATP)", k:"cm", seen:false},
+   {id:"n5",  t:"CM5 · Besoins nutritionnels et composition corporelle", k:"cm", seen:false},
+   {id:"nann",t:"🎯 Corrigé examen 2024 (S. Loric)", k:"ann", seen:false, hot:true},
+   {id:"n6",  t:"CM6 · Évaluation de l'état nutritionnel", k:"cm", seen:false, hot:true},
+   {id:"n7",  t:"CM7 · Comportements alimentaires (faim, satiété, ghréline, leptine)", k:"cm", seen:false},
+   {id:"n8",  t:"CM8 · Profil protéique (électrophorèse, CRP, haptoglobine)", k:"cm", seen:false},
+   {id:"n9",  t:"CM9 · Profil nutritionnel (albumine, préalbumine, MNA, GNRI)", k:"cm", seen:false, hot:true},
+   {id:"n3",  t:"CM3 · Sémiologie de l'obésité", k:"cm", seen:false},
+   {id:"n4",  t:"CM4 · Diabète et hypoglycémie", k:"cm", seen:false, hot:true},
+   {id:"n12", t:"CM12 · Pharmacologie des médicaments antidiabétiques", k:"cm", seen:false},
+   {id:"n10", t:"CM10 · Histologie et histophysiologie du pancréas", k:"cm", seen:false, pair:"Gastro CM15"},
+   {id:"n13", t:"CM13 · Dyslipidémies", k:"cm", seen:false},
+   {id:"n11", t:"CM11 · Pharmacologie des médicaments hypolipémiants", k:"cm", seen:false}
+  ]
+ }
+];
+
+/* Durées (minutes) */
+const DUR = {seenMin:25, newMin:50, edSeen:20, ann:45};
+
+/* ===== BIBLIOTHÈQUES (tu habites dans le 19e) =====
+   open: horaires par jour de semaine (0=dim … 6=sam) ou null si fermé */
+const LIBS = [
+ {
+  id:"bnf", nm:"BnF François-Mitterrand", em:"🏛️", color:"#8b5cf6",
+  addr:"Quai François-Mauriac, 75013 Paris",
+  metro:"Métro 14 · RER C — Bibliothèque François-Mitterrand",
+  trajet:"Depuis le 19e : ligne 11 (ou 7) jusqu'à Châtelet → ligne 14 direction Olympiades → Bibliothèque F.-Mitterrand. Environ 35 min.",
+  open:{0:"13:00-19:00",1:null,2:"10:00-20:00",3:"10:00-20:00",4:"10:00-20:00",5:"10:00-20:00",6:"10:00-20:00"},
+  special:{"2026-12-24":"10:00-15:00","2026-12-25":null,"2026-12-31":"10:00-15:00","2027-01-01":null},
+  price:"GRATUIT pour toi (Pass offert aux boursiers Crous d'Île-de-France)",
+  needPass:true,
+  pros:["Très calme, places nombreuses, ouverte tôt (10h)","Parfait pour tes grosses journées 10h → 20h","Gratuite pour les boursiers"],
+  cons:["Fermée le lundi","Demande un Pass (à faire en ligne avant)","Sacs contrôlés à l'entrée : prévois 5 min"],
+  steps:[
+   "Prépare : ta <b>notification d'admission définitive Crous</b> (Paris, Créteil ou Versailles) + ta <b>carte étudiante UPEC</b> en PDF/photo.",
+   "Sur le site de la BnF, va dans <b>Billetterie / Pass lecture-culture</b> et choisis la demande de Pass en ligne.",
+   "Choisis <b>« Tarif réduit »</b> puis <b>« Réduit : Programme partenaire »</b>.",
+   "Le panier affiche 15 € : <b>c'est normal, tu ne paies pas</b> à la fin.",
+   "Les pass gratuits sont limités : <b>fais-le ce soir ou demain matin</b>, avant d'y aller.",
+   "Le premier jour, va à l'accueil (entrée Est ou Ouest) retirer ta carte, puis direction les salles du Haut-de-jardin."
+  ]
+ },
+ {
+  id:"bpi", nm:"Bpi Lumière", em:"💡", color:"#f59e0b",
+  addr:"Bâtiment Lumière, 40 avenue des Terroirs de France, 75012 Paris",
+  metro:"Métro 14 — Cour Saint-Émilion",
+  trajet:"Depuis le 19e : ligne 11 (ou 7) jusqu'à Châtelet → ligne 14 direction Olympiades → Cour Saint-Émilion. Environ 35 min.",
+  open:{0:"11:00-22:00",1:"12:00-22:00",2:null,3:"12:00-22:00",4:"12:00-22:00",5:"12:00-22:00",6:"11:00-22:00"},
+  special:{},
+  price:"Gratuit, sans inscription",
+  needPass:false,
+  pros:["Ouverte le LUNDI (quand la BnF et la Cité sont fermées)","Ouverte tard (22h)","Gratuite"],
+  cons:["Fermée le mardi","Ouvre à 12h en semaine","Beaucoup de monde pendant les vacances"],
+  steps:[
+   "Télécharge l'app <b>Bpi Lumière</b> : en semaine avant 20h, il faut un <b>ticket gratuit</b> (app ou bornes à l'entrée).",
+   "Regarde l'affluence en temps réel avec l'app <b>Affluences</b>.",
+   "Arrive <b>vers 11h40</b> pour être dans les premiers à 12h.",
+   "Le matin, fais ton premier bloc à la maison ou à la salle de sport → tu arrives déjà lancée."
+  ]
+ },
+ {
+  id:"cite", nm:"Bibliothèque de la Cité des sciences", em:"🔭", color:"#10b981",
+  addr:"30 avenue Corentin-Cariou, 75019 Paris (dans TON arrondissement)",
+  metro:"Métro 7 — Porte de la Villette · Tram T3b",
+  trajet:"Depuis chez toi : quelques stations de ligne 7 ou à pied/bus selon ton quartier. Le plus proche !",
+  open:{0:"12:00-18:45",1:null,2:"12:00-18:45",3:"12:00-18:45",4:"12:00-18:45",5:"12:00-18:45",6:"12:00-18:45"},
+  special:{"2026-12-24":"12:00-16:30","2026-12-25":null,"2026-12-31":"12:00-16:30","2027-01-01":null},
+  price:"Gratuite",
+  needPass:false,
+  pros:["La plus proche de chez toi","Gratuite","Idéale pour une demi-journée ou un jour de travail"],
+  cons:["Ouvre seulement à 12h et ferme à 18h45","Fermée le lundi"],
+  steps:[
+   "Aucune démarche : tu entres par l'entrée principale de la Cité, la bibliothèque est accessible gratuitement.",
+   "Combo parfait : <b>matin à la maison ou salle de sport → 12h Cité → 18h45 retour</b>, puis QCM le soir."
+  ]
+ },
+ {
+  id:"home", nm:"Chez toi (plan B)", em:"🏠", color:"#ec4899",
+  addr:"Ton bureau, téléphone dans une autre pièce",
+  metro:"0 min de trajet",
+  trajet:"Seulement si tout est fermé ou si tu es malade.",
+  open:{0:"09:00-21:00",1:"09:00-21:00",2:"09:00-21:00",3:"09:00-21:00",4:"09:00-21:00",5:"09:00-21:00",6:"09:00-21:00"},
+  special:{},
+  price:"Gratuit",
+  needPass:false,
+  pros:["Aucun trajet"],
+  cons:["Tentation canapé/téléphone : à éviter le plus possible"],
+  steps:[
+   "Habille-toi comme pour sortir (vraiment).",
+   "Téléphone dans une autre pièce, minuteur lancé dans l'appli.",
+   "Règle : 1 bloc de 50 min avant d'avoir le droit de t'asseoir ailleurs qu'au bureau."
+  ]
+ }
+];
