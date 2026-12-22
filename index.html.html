@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Partiels 🩺">
+<title>Mes Partiels DFGSM2 🩺</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--card:#ffffff;--txt:#1f1530;--mut:#6b6380;--line:#efe6f5;--lv:#eee}
+html,body{margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Rounded","Segoe UI",Roboto,sans-serif;background:linear-gradient(180deg,#fff0f7 0%,#f3f0ff 40%,#eefbff 100%);background-attachment:fixed;color:var(--txt);padding-bottom:110px;min-height:100vh}
+header{padding:18px 16px 8px;padding-top:max(18px,env(safe-area-inset-top))}
+h1.app{margin:0;font-size:26px;font-weight:900;color:#000;letter-spacing:-.5px}
+.sub{color:var(--mut);font-size:14px;margin-top:2px}
+.rainbow{height:6px;border-radius:6px;margin:10px 0 0;background:linear-gradient(90deg,#ef4444,#f97316,#f59e0b,#10b981,#3b82f6,#8b5cf6,#ec4899)}
+main{padding:8px 14px;max-width:820px;margin:0 auto}
+.card{background:var(--card);border-radius:22px;padding:16px;margin:12px 0;box-shadow:0 6px 20px rgba(120,80,160,.10);border:1px solid var(--line)}
+.card h2{margin:0 0 10px;font-size:19px}
+.card h3{margin:12px 0 6px;font-size:16px}
+.mut{color:var(--mut)}
+.small{font-size:13px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.btn{border:0;border-radius:14px;padding:10px 14px;font-weight:700;font-size:15px;cursor:pointer;background:#f3e8ff;color:#4c1d95;transition:transform .1s}
+.btn:active{transform:scale(.95)}
+.btn.pri{background:linear-gradient(135deg,#ec4899,#8b5cf6);color:#fff}
+.btn.grn{background:linear-gradient(135deg,#10b981,#059669);color:#fff}
+.btn.org{background:linear-gradient(135deg,#f97316,#ef4444);color:#fff}
+.btn.sm{padding:6px 10px;font-size:13px;border-radius:11px}
+.btn.ghost{background:#fff;border:2px solid #eadcf7;color:#5b21b6}
+.chip{display:inline-block;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:700;background:#f1f5f9;color:#334155;border:2px solid transparent;cursor:pointer;margin:3px 2px}
+.chip.on{background:#1f1530;color:#fff}
+.banner{border-radius:20px;padding:14px 16px;color:#fff;font-weight:700;background:linear-gradient(135deg,#f97316,#ec4899);margin:12px 0;box-shadow:0 8px 20px rgba(236,72,153,.25)}
+.boost{border-radius:22px;padding:16px;background:linear-gradient(135deg,#8b5cf6,#ec4899);color:#fff;margin:10px 0;font-size:17px;font-weight:800;box-shadow:0 10px 25px rgba(139,92,246,.3)}
+.boost .s{font-weight:500;font-size:14px;opacity:.95;margin-top:4px}
+nav{position:fixed;bottom:0;left:0;right:0;background:rgba(255,255,255,.96);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line);display:flex;overflow-x:auto;padding:8px 6px;padding-bottom:max(8px,env(safe-area-inset-bottom));gap:4px;z-index:50;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav button{flex:0 0 auto;border:0;background:transparent;border-radius:16px;padding:6px 10px;min-width:72px;display:flex;flex-direction:column;align-items:center;font-size:11px;font-weight:700;color:#6b6380;cursor:pointer}
+nav button .e{font-size:22px;line-height:1.2}
+nav button.on{background:linear-gradient(135deg,#fce7f3,#ede9fe);color:#1f1530}
+.slot{border-radius:20px;margin:12px 0;overflow:hidden;border:1px solid var(--line);background:var(--card)}
+.slot .hd{padding:12px 14px;color:#fff;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.slot .hd .t{font-weight:800;font-size:16px}
+.slot .hd .h{font-size:13px;opacity:.95;font-weight:600}
+.slot .bd{padding:10px 12px}
+.item{display:flex;align-items:center;gap:10px;padding:9px 4px;border-bottom:1px dashed #eee}
+.item:last-child{border-bottom:0}
+.sec{font-weight:900;font-size:14px;margin:16px 0 4px;padding:7px 11px;border-radius:12px;background:#f5f3ff;color:#4c1d95}
+.pas{width:38px;height:38px;border-radius:50%;border:3px solid #ddd;background:#fff;font-size:17px;display:flex;align-items:center;justify-content:center;cursor:pointer;flex:0 0 auto}
+.pas.s1{border-color:#3b82f6;background:#dbeafe}
+.pas.s2{border-color:#f59e0b;background:#fef3c7}
+.pas.s3{border-color:#8b5cf6;background:#ede9fe}
+.pas.s4{border-color:#10b981;background:#d1fae5}
+.pas.s5{border-color:#ec4899;background:#fce7f3}
+.lvl{display:flex;gap:3px;margin-top:4px}
+.lvl i{width:16px;height:5px;border-radius:4px;background:var(--lv);display:block}
+.item .tt{flex:1;font-size:15px;line-height:1.3}
+.item .tt b{font-size:13px;color:#6b6380;font-weight:800}
+.tag{font-size:11px;font-weight:800;border-radius:8px;padding:2px 7px;margin-left:4px;white-space:nowrap;cursor:pointer;display:inline-block;margin-top:3px}
+.tag.vu{background:#e0f2fe;color:#075985}
+.tag.new{background:#fce7f3;color:#9d174d}
+.tag.fl{background:#fff7ed;color:#9a3412;cursor:default}
+.tag.stt{background:#f5f3ff;color:#5b21b6;cursor:default}
+.tag.ron{background:#ecfeff;color:#155e75;cursor:default;white-space:normal}
+.x{border:0;background:#f8f1ff;color:#7c3aed;border-radius:10px;width:32px;height:32px;font-size:15px;cursor:pointer;flex:0 0 auto}
+.subjgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.scard{border-radius:24px;padding:16px;color:#fff;cursor:pointer;min-height:150px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 10px 22px rgba(0,0,0,.12);transition:transform .15s}
+.scard:active{transform:scale(.96)}
+.scard .em{font-size:38px}
+.scard .nm{font-weight:900;font-size:18px}
+.bar{height:10px;border-radius:10px;background:rgba(255,255,255,.35);overflow:hidden;margin-top:8px}
+.bar>i{display:block;height:100%;background:#fff;border-radius:10px;transition:width .6s}
+.pbar{height:12px;border-radius:10px;background:#f1eaf8;overflow:hidden}
+.pbar>i{display:block;height:100%;border-radius:10px;transition:width .6s}
+.box{border-radius:18px;padding:12px 14px;margin:10px 0;font-size:14.5px;line-height:1.45}
+.box.att{background:#fff1f2;border-left:6px solid #ef4444;color:#7f1d1d}
+.box.met{background:#eff6ff;border-left:6px solid #3b82f6;color:#1e3a8a}
+.box.lie{background:#f0fdf4;border-left:6px solid #10b981;color:#064e3b}
+.box.tip{background:#fefce8;border-left:6px solid #eab308;color:#713f12}
+.box.vio{background:#f5f3ff;border-left:6px solid #8b5cf6;color:#3b0764}
+.box ul,.box ol{margin:6px 0 0;padding-left:18px}
+.box li{margin:4px 0}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.cal .dh{text-align:center;font-size:12px;font-weight:800;color:#6b6380}
+.cal .d{border-radius:14px;min-height:74px;padding:6px 4px;text-align:center;cursor:pointer;background:var(--card);border:2px solid #f0e7f7;font-size:12px;position:relative}
+.cal .d .n{font-weight:900;font-size:16px}
+.cal .d.today{border-color:#ec4899;box-shadow:0 0 0 3px #fbcfe8}
+.cal .d.sel{background:#1f1530;color:#fff}
+.cal .d.empty{background:transparent;border:0;cursor:default}
+.cal .d .ic{font-size:15px;line-height:1.2}
+.timer{display:flex;flex-direction:column;align-items:center;margin:10px 0}
+.timer svg{transform:rotate(-90deg)}
+.tnum{font-size:44px;font-weight:900;margin-top:-140px;height:140px;display:flex;align-items:center;font-variant-numeric:tabular-nums}
+input,textarea,select{font:inherit;border:2px solid #eadcf7;border-radius:14px;padding:10px 12px;width:100%;background:#fff;color:var(--txt)}
+textarea{min-height:90px}
+.prompt{white-space:pre-wrap;background:#faf5ff;border-radius:14px;padding:12px;font-size:13px;max-height:220px;overflow:auto;border:1px dashed #d8b4fe;color:#3b0764}
+details{border-radius:18px;background:var(--card);border:1px solid var(--line);margin:10px 0;overflow:hidden}
+details summary{padding:14px 16px;font-weight:800;font-size:16px;cursor:pointer;list-style:none}
+details summary::-webkit-details-marker{display:none}
+details .in{padding:0 16px 14px;font-size:14.5px;line-height:1.5}
+.dots{display:flex;gap:6px;flex-wrap:wrap}
+.dot{width:30px;height:30px;border-radius:50%;background:#eee;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:#999}
+.dot.on{background:linear-gradient(135deg,#10b981,#22c55e);color:#fff}
+.todo{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px dashed #eee}
+.todo.done .tx{text-decoration:line-through;color:#aaa}
+.ck{width:30px;height:30px;border-radius:10px;border:3px solid #c4b5fd;background:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;flex:0 0 auto;font-size:16px}
+.ck.on{background:#10b981;border-color:#10b981;color:#fff}
+.toast{position:fixed;left:50%;bottom:110px;transform:translateX(-50%);background:#1f1530;color:#fff;padding:12px 18px;border-radius:16px;font-weight:700;z-index:99;max-width:90%;text-align:center;animation:pop .25s}
+@keyframes pop{from{transform:translateX(-50%) scale(.8);opacity:0}}
+.conf{position:fixed;top:-20px;font-size:22px;z-index:98;pointer-events:none;animation:fall 1.8s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg);opacity:.7}}
+.modal{position:fixed;inset:0;background:rgba(31,21,48,.45);z-index:90;display:flex;align-items:flex-end;justify-content:center}
+.modal .sheet{background:var(--card);color:var(--txt);border-radius:26px 26px 0 0;padding:20px;max-width:820px;width:100%;max-height:85vh;overflow:auto;padding-bottom:max(20px,env(safe-area-inset-bottom))}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td,th{padding:8px 6px;border-bottom:1px solid #f1eaf8;text-align:left;vertical-align:top}
+th{font-size:12px;color:#6b6380}
+.big{font-size:30px;font-weight:900}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.kpi>div{border-radius:18px;padding:12px;color:#fff}
+.tl{border-left:4px solid #e9d5ff;margin-left:8px;padding-left:14px}
+.tl .ev{position:relative;margin:8px 0;font-size:14.5px}
+.tl .ev:before{content:"";position:absolute;left:-22px;top:4px;width:12px;height:12px;border-radius:50%;background:#c084fc}
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:8px}
+.badge{border-radius:16px;padding:10px 6px;text-align:center;font-size:12px;font-weight:700;background:#f5f3ff;color:#5b21b6}
+.badge .bi{font-size:28px}
+.badge.off{filter:grayscale(1);opacity:.45}
+.run{border-radius:24px;padding:18px;color:#fff;margin:12px 0;box-shadow:0 12px 28px rgba(0,0,0,.18)}
+.run .clock{font-size:56px;font-weight:900;text-align:center;font-variant-numeric:tabular-nums;line-height:1.1}
+.run .qn{font-size:22px;font-weight:800;text-align:center}
+.run .pace{background:rgba(255,255,255,.92);color:#1f1530;border-radius:14px;padding:10px 12px;font-weight:800;text-align:center;margin:10px 0}
+.qbtn{width:100%;font-size:22px;padding:18px;border-radius:18px;border:0;background:#fff;color:#1f1530;font-weight:900;cursor:pointer}
+.qbtn:active{transform:scale(.97)}
+.numin{width:90px;text-align:center;font-weight:900;font-size:18px;padding:6px}
+/* ===== MODE SOMBRE ===== */
+body.dark{--card:#221b33;--txt:#f1ecff;--mut:#b8aed0;--line:#3a2f52;--lv:#3a2f52;background:linear-gradient(180deg,#160f24 0%,#1a1530 45%,#0f1a24 100%);background-attachment:fixed}
+body.dark h1.app{color:#fff}
+body.dark nav{background:rgba(26,21,40,.96)}
+body.dark nav button{color:#b8aed0}
+body.dark nav button.on{background:#3b2f58;color:#fff}
+body.dark .btn{background:#3b2f58;color:#f1e8ff}
+body.dark .btn.pri{background:linear-gradient(135deg,#ec4899,#8b5cf6);color:#fff}
+body.dark .btn.grn{background:linear-gradient(135deg,#10b981,#059669);color:#fff}
+body.dark .btn.org{background:linear-gradient(135deg,#f97316,#ef4444);color:#fff}
+body.dark .btn.ghost{background:#221b33;border-color:#4a3d6a;color:#e3d5ff}
+body.dark .chip{background:#2e2645;color:#e9e2ff}
+body.dark .chip.on{background:#f1ecff;color:#1f1530}
+body.dark .item,body.dark .todo{border-color:#3a2f52}
+body.dark .item .tt b,body.dark th,body.dark .cal .dh{color:#b8aed0}
+body.dark .sec{background:#2b1f4a;color:#e9ddff}
+body.dark .pas{background:#221b33;border-color:#4a3d6a}
+body.dark .pas.s1{background:#173159}body.dark .pas.s2{background:#4a3511}body.dark .pas.s3{background:#2f2257}body.dark .pas.s4{background:#0f3d2e}body.dark .pas.s5{background:#4a1834}
+body.dark .tag.vu{background:#0c3550;color:#bfe6ff}body.dark .tag.new{background:#4a1834;color:#ffd0e6}body.dark .tag.fl{background:#4a2a10;color:#ffd9b0}body.dark .tag.stt{background:#2f2257;color:#e3d5ff}body.dark .tag.ron{background:#0e3a44;color:#bff3ff}
+body.dark .x{background:#2e2645;color:#d8c8ff}
+body.dark .box.att{background:#3a1a22;color:#ffd5da}body.dark .box.met{background:#172a4a;color:#d6e6ff}body.dark .box.lie{background:#13362a;color:#c9f5e2}body.dark .box.tip{background:#3a3214;color:#fff1b8}body.dark .box.vio{background:#2b1f4a;color:#e9ddff}
+body.dark .cal .d{border-color:#3a2f52}
+body.dark .cal .d.sel{background:#f1ecff;color:#1f1530}
+body.dark input,body.dark textarea,body.dark select{background:#1a1428;border-color:#4a3d6a;color:#f1ecff}
+body.dark .prompt{background:#1d1630;color:#e9ddff;border-color:#5b4a85}
+body.dark .dot{background:#2e2645;color:#8f84a8}
+body.dark .ck{background:#1a1428;border-color:#6d5a99}
+body.dark .pbar{background:#2e2645}
+body.dark td,body.dark th{border-color:#3a2f52}
+body.dark .badge{background:#2b1f4a;color:#e9ddff}
+body.dark .tl{border-color:#4a3d6a}
+</style>
+</head>
+<body>
+<header>
+  <div class="row" style="justify-content:space-between;flex-wrap:nowrap">
+    <h1 class="app">🩺 Mes Partiels DFGSM2</h1>
+    <button class="btn sm ghost" id="thb" onclick="if (!window.__cfRLUnblockHandlers) return false; cycleTheme()" data-cf-modified-a6b63643947cc036a5a15077-="">☀️ Clair</button>
+  </div>
+  <div class="sub" id="hsub">Ton coach perso · UPEC · S3</div>
+  <div class="rainbow"></div>
+</header>
+<main id="main"></main>
+<nav id="nav"></nav>
+<div id="modalRoot"></div>
+
+<script data-cfasync="false">
+/* ============ SAUVEGARDE SÉCURISÉE ============ */
+const KEY="dfgsm2_partiels_v10",OLDS=["dfgsm2_partiels_v9","dfgsm2_partiels_v8"];
+let MEM=null;
+function load(){try{const r=localStorage.getItem(KEY);if(r)return JSON.parse(r);for(const k of OLDS){const o=localStorage.getItem(k);if(o)return JSON.parse(o)}}catch(e){}return MEM?JSON.parse(JSON.stringify(MEM)):null}
+function save(){MEM=S;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+
+/* ============ MATIÈRES & COURS (organisation des PROFS) ============
+   ["#", titre de partie]  ou  [code, titre prof, "vu"/"new", drapeau, ronéo à envoyer à l’IA] */
+const SUBJ=[
+{id:"semio",n:"Sémiologie",e:"🧠",c:"#ef4444",g:"linear-gradient(135deg,#fb7185,#ef4444)",grp:"peur",
+ann:"Il y a des annales : fais-les après chaque bloc (neuro, cardio-pulmo, abdo…). Épreuve : 40 min le 7 janvier.",
+att:["Toute la sémio tombe en janvier, y compris l’uro, l’hépatique et la sémio pédiatrique (ED3).","La neuro est le gros morceau : Babinski, syndrome pyramidal vs cérébelleux, paires crâniennes, signes méningés (Kernig, Brudzinski), Glasgow.","Douleur thoracique : le mémo APIED et la classification NYHA de la dyspnée sont des classiques de QCM.","Rhumato : douleur mécanique vs inflammatoire, trajets L5 vs S1, drapeaux rouges.","Ictère : bilirubine libre (hémolyse) vs conjuguée (cholestase) — piège classique.","Coma, confusion et épilepsie : pas de ronéo → PDF du prof."],
+meth:["Apprends en TABLEAUX : signe → mécanisme → orientation. La sémio, c’est de la comparaison.","Fais chaque cours de sémio le même jour que le cours lié des autres matières (voir 🔗).","Cours déjà vus en octobre : 25 min de réactivation + QCM."],
+lie:["CM3 pulmonaire ↔ Respi signes fonctionnels et physiques","CM4 abdominal ↔ Digestif C5","CM8 hépato-biliaire ↔ Digestif C12-13-14","Douleur thoracique ↔ Respi signes fonctionnels"],
+cs:[["#","CM1 · Abord de la sémiologie & constantes (Pr Khellaf)"],
+["CM1","Abord de la sémiologie : interrogatoire, examen systématique, HTA / hypotension, état de choc, malaise, troubles de l’hydratation","vu","","SEMIO-CM1"],
+["#","CM2 · Sémiologie neurologique (Dr Musset & Pr Khellaf)"],
+["CM2-V1","Rappels de neuro-anatomie + Vidéo 1 : céphalées, examen neuro, syndrome pyramidal (Babinski)","vu","","SEMIO-CM2a"],
+["CM2-V2","Vidéo 2 : syndromes sensitifs, ataxie, syndrome cérébelleux, vertiges et syndrome vestibulaire, tremblements, mouvements anormaux","vu","","SEMIO-CM2b"],
+["CM2-V3","Vidéo 3 : paires crâniennes, signes méningés (Kernig, Brudzinski), fonctions supérieures","vu","","SEMIO-CM2c"],
+["CM2-CC","Coma & confusion (Glasgow) + épilepsie","vu","📄 PDF prof","pas de ronéo → PDF du prof"],
+["#","CM3 · Sémiologie cardiaque et pulmonaire"],
+["CM3-C","Examen cardiaque normal et pathologique","vu","","SEMIO-CM3a"],
+["CM3-P","Examen pulmonaire normal et pathologique + toux, hémoptysie, dyspnée (NYHA)","vu","","SEMIO-CM3b"],
+["CM3-DT","Signes fonctionnels : douleur thoracique (mémo APIED)","vu","🔥","SEMIO-ED2 (Douleurs thoraciques)"],
+["#","CM4 · Examen abdominal & digestif (Pr Godeau)"],
+["CM4","Abdomen normal et pathologique (9 quadrants, bruits hydro-aériques), douleur abdominale, vomissements, diarrhée, constipation","vu","","SEMIO-CM4"],
+["#","CM5 · Sémiologie rhumatologique (Pr Godeau)"],
+["CM5","Examen rhumato, douleur mécanique vs inflammatoire, lombalgie, lombosciatique (L5 vs S1, drapeaux rouges)","vu","","SEMIO-CM5"],
+["#","CM6 · Fièvre, adénopathies & splénomégalie (Pr Michel)"],
+["CM6","Fièvre (courbes, gravité), adénopathies (critères de malignité), splénomégalie","vu","","SEMIO-CM6"],
+["#","CM7 · Sémiologie de l’appareil urinaire"],
+["CM7","Hématurie (épreuve des 3 verres), dysurie, infections urinaires, colique néphrétique","new","","SEMIO-CM7"],
+["#","CM8 · Sémiologie hépato-biliaire"],
+["CM8","Ictère (libre vs conjuguée), insuffisance hépatocellulaire, hypertension portale","new","","SEMIO-CM8"],
+["#","ED3 · Sémiologie pédiatrique"],
+["ED3","Spécificités de l’examen de l’enfant et de sa croissance","new","","SEMIO-ED3"]]},
+
+{id:"gastro",n:"Appareil digestif",e:"🍔",c:"#f97316",g:"linear-gradient(135deg,#fdba74,#f97316)",grp:"peur",
+ann:"Peu d’annales, MAIS beaucoup de schémas. Épreuve : 45 min le 7 janvier (Pr Laurent, Pr Uzzan).",
+att:["Anatomie (C2) : l’examen porte EXCLUSIVEMENT sur les SCHÉMAS (PDF du Collège + vidéos didactiques).","Histologie (C3-4 + ED1) : reconnaître une coupe : œsophage (malpighien) vs estomac (glandulaire), villosités, cryptes, acini.","Embryologie : NON évaluée.","Les notions des vidéos didactiques (et leurs PDF) tombent : mets leurs PDF dans ChatGPT.","Priorité 1 : C17 hémorragies, C13 voies biliaires, C15 pancréas, C18 urgences, C12 HTP.","Trou osmolaire = 290 − 2×(Na⁺+K⁺) fécal ; > 50 = diarrhée osmotique. Pas de brouillon le jour J : entraîne-toi de tête !","Triade de Charcot dans l’ordre : douleur → fièvre → ictère. Hémorragie haute : d’abord la stabilisation hémodynamique."],
+meth:["C2 et histo : pas de texte, des SCHÉMAS. Demande un « quiz légende ».","Suis le plan du prof ; la ronéo sert à compléter.","Cours déjà vus au CC : réactivation 25 min."],
+lie:["C5 ↔ Sémio CM4","C12-13-14 ↔ Sémio CM8","C15 pancréas ↔ Nutrition (histologie du pancréas)","C7 malabsorption ↔ Nutrition","ED imagerie ↔ Imagerie (abdomen)"],
+cs:[["#","Bases : anatomie & histologie"],
+["C1","Fondamentaux : l’histoire naturelle de votre dernier déjeuner","vu","📄 PDF prof","pas de ronéo → PDF du prof"],
+["C2","Anatomie descriptive — évaluée sur SCHÉMAS","vu","🔥 schémas","GASTRO-CM2 + PDF des vidéos didactiques"],
+["C3-4","Histologie (embryologie NON évaluée)","vu","🔥 schémas","pas de ronéo → PDF du prof"],
+["ED1","ED1 Histologie : œsophage vs estomac, villosités, cryptes, acini","vu","🔥 schémas","GASTRO-ED1"],
+["#","Physiologie & sémiologie"],
+["C5","Sémiologie abdominale & douleur","vu","","GASTRO-CM5"],
+["C6","Flux hydriques & motricité digestive","new","","GASTRO-CM6"],
+["C7","Digestion normale & syndrome de malabsorption","vu","","GASTRO-CM7"],
+["C8","Syndrome diarrhéique","vu","","GASTRO-CM8"],
+["ED2","ED2 Diarrhée chronique (trou osmolaire)","new","🎯 calcul","GASTRO-ED2"],
+["#","Œsophage & estomac"],
+["C9","Œsophage : dysphagie, sténoses, achalasie","new","","GASTRO-CM9"],
+["C10","Estomac : gastrite, ulcère (H. pylori / AINS), cancer","new","","GASTRO-CM10"],
+["#","Foie & voies biliaires"],
+["C11","Physiologie hépatique","new","","GASTRO-CM11"],
+["C12","Hypertension portale & sémiologie hépatique","new","🔥 P1","GASTRO-CM12"],
+["C13","Voies biliaires : lithiase, cholécystite, angiocholite (Charcot)","vu","🔥 P1","GASTRO-CM13"],
+["C14","Ictères","vu","","GASTRO-CM14"],
+["ED-HB","ED hépato-biliaire : cholestase & cytolyse, segmentation de Couinaud","new","","GASTRO-ED6"],
+["#","Pancréas, microbiote & MICI"],
+["C15","Sémiologie pancréatique (pancréatite aiguë et chronique)","new","🔥 P1","pas de ronéo → PDF du prof"],
+["C16","Microbiote & immunité intestinale","new","","GASTRO-CM16"],
+["ED4","ED MICI : Crohn vs RCH","new","","pas de ronéo → PDF du prof"],
+["#","Urgences"],
+["C17","Hémorragies digestives (angle de Treitz, Forrest)","new","🔥 P1","GASTRO-CM17"],
+["C18","Urgences abdominales : occlusion, péritonite, appendicite","new","🔥 P1","GASTRO-CM18"],
+["ED-IG","ED Imagerie digestive + ED Gardes","new","","pas de ronéo → PDF du prof"],
+["#","Pharmacologie"],
+["C19","Antisécrétoires (IPP, anti-H2), antiacides, protecteurs de la muqueuse","new","","GASTRO-CM19"],
+["C20","Pharmacologie du transit (racécadotril…)","new","","pas de ronéo → PDF du prof"]]},
+
+{id:"pneumo",n:"Appareil respiratoire",e:"🫁",c:"#f59e0b",g:"linear-gradient(135deg,#fde047,#f59e0b)",grp:"peur",dark:true,
+ann:"Des annales tombent CHAQUE ANNÉE. Épreuve : 30 min le 7 janvier — le guide annonce 45 QCM → c’est le rythme le plus serré.",
+att:["Rythme possible : 45 QCM en 30 min = 40 s par QCM. Entraîne-toi à 35 s.","Les profs adorent les VALEURS NORMALES (gaz du sang, EFR, pH, PaO₂, PaCO₂, HCO₃⁻). Pas de brouillon : calculs de tête !","Hypoxémie, hypercapnie et mécanismes des hypoxémies : le même jour.","Les items du Collège (pneumothorax, épanchement pleural, DRA, asthme) sont à apprendre comme des cours.","Pas de ronéo pour VADS et pneumothorax : PDF du prof."],
+meth:["Hématose = mécanismes : schémas fléchés + cas de gaz du sang.","Parties A à D vues au CC : réactivation 25 min + annales.","Parties E et F nouvelles : 50 min chacune."],
+lie:["Signes fonctionnels et physiques ↔ Sémio CM3","Radiographie ↔ Imagerie (ED Thorax)","Équilibre acido-basique ↔ ED2 hématose"],
+cs:[["#","A · Anatomie (Pr Yiou, Dr Prulière-Escabasse)"],
+["1","Anatomie de l’appareil respiratoire","vu","","PNEUMO-CM1"],
+["2","Anatomie des VADS et examen des sinus","vu","📄 PDF prof","pas de ronéo → PDF du prof"],
+["#","B · Histologie (Dr Tran Van Nhieu)"],
+["3","Histologie de l’appareil respiratoire","vu","","PNEUMO-CM2"],
+["ED-H","ED1 Histologie (coupes)","vu","","PNEUMO-ED3"],
+["#","C · Hématose & équilibre acido-basique (Pr Schlemmer, Pr Mekontso-Dessap)"],
+["4","Ventilation pulmonaire","vu","","PNEUMO-CM3"],
+["5","Échanges gazeux","vu","","PNEUMO-CM4"],
+["6-8","Diffusion et transport des gaz (cours 6, 7 et 8)","vu","","PNEUMO-CM5 + CM6"],
+["CEMIR","Comprendre l’hypoxémie & l’hypercapnie (Pr Carteaux)","vu","","PNEUMO-CM7 + CM8"],
+["9","Mécanismes des hypoxémies","vu","","PNEUMO-CM9"],
+["10","Équilibre acido-basique","vu","🔥 valeurs","PNEUMO-CM10"],
+["ED-EAB","ED2 Hématose / équilibre acido-basique","vu","🎯","PNEUMO-ED1"],
+["#","D · Radiographie (Pr Deux, Pr Kobeiter)"],
+["RX","Thorax parenchyme (capsules + modules 2-3-4)","vu","","PNEUMO-CM11A + CM11B"],
+["ED-TM","ED Thorax / médiastin (coupes axiales)","vu","","PNEUMO-CM12"],
+["#","E · Physiologie complémentaire (Dr Boyer, Dr Moncomble, Dr Carteaux, Pr Maître)"],
+["11","Contrôle de la ventilation","new","","PNEUMO-CM13"],
+["12","Exploration du sommeil","new","","PNEUMO-CM14"],
+["13","Explorations fonctionnelles respiratoires (EFR)","new","🔥 valeurs","PNEUMO-CM15"],
+["14","Mécanique ventilatoire","new","","PNEUMO-CM16"],
+["15","Anatomie et fonction de la plèvre","new","","PNEUMO-CM17"],
+["16","Pneumothorax (item du Collège)","new","📄 PDF prof","pas de ronéo → PDF du prof"],
+["17","Épanchement pleural liquidien (item du Collège)","new","","PNEUMO-Item206"],
+["ED-P","ED Physiologie respiratoire","new","","PNEUMO-ED4"],
+["#","F · Sémiologie, clinique & pathologies (Pr de Prost, Dr Carteaux, Pr Maître)"],
+["18-19","Signes fonctionnels respiratoires (dyspnée, toux, expectoration, hémoptysie, douleur)","new","","PNEUMO-CM18"],
+["20","Signes physiques respiratoires","new","","PNEUMO-CM19"],
+["21","Détresse respiratoire aiguë (item du Collège)","new","🔥","PNEUMO-CM19 + Item359"],
+["22-23","Outils diagnostiques : explorations invasives (fibroscopie, LBA)","new","","PNEUMO-CM20"],
+["24","Asthme et rhinite (item du Collège)","new","🔥","PNEUMO-ITEM188"],
+["ED-S","ED3 Sémiologie respiratoire","new","","PNEUMO-ED5"]]},
+
+{id:"nutri",n:"Nutrition",e:"🥗",c:"#10b981",g:"linear-gradient(135deg,#6ee7b7,#10b981)",grp:"plaisir",
+ann:"Les annales tombent toute l’année : commence par le CORRIGÉ EXAMEN 2024 (S. Loric). Épreuve : 30 min le 7 janvier après-midi.",
+att:["Fais le corrigé examen 2024 dès les 2-3 premiers cours.","Albumine = reflète la SÉVÉRITÉ, pas le diagnostic de dénutrition (piège classique).","Chiffres clés : seuils de perte de poids, IMC, critères de dénutrition.","Pharmaco : statines / fibrates / ézétimibe / anti-PCSK9 (CPK, transaminases) et antidiabétiques (metformine, sulfamides, glinides, GLP-1, DPP-4, SGLT2).","Sur Cristolink : vidéo + PDF pour un même cours → prends seulement le PDF."],
+meth:["Tu connais déjà une partie : va vite sur les bases, ralentis sur les chiffres.","Un cours = 1 fiche + 10 QCM. C’est ta matière « récompense »."],
+lie:["Pancréas ↔ Digestif C15","Diabète ↔ antidiabétiques","Dyslipidémies ↔ hypolipémiants","Profil protéique ↔ Immuno cours 7 (CRP)"],
+cs:[["#","🎯 À faire tôt"],
+["ANN","Corrigé examen 2024 (S. Loric)","new","🎯 annales","PDF du prof (Cristolink)"],
+["#","Fondations : le fonctionnement normal"],
+["REG","Régulation du métabolisme (S. Loric)","new","","CM2-Nutri"],
+["BES","Besoins nutritionnels et composition corporelle (A. Broussier)","new","","CM5-Nutri"],
+["COMP","Comportements alimentaires (A. Broussier)","new","","CM7-Nutri"],
+["PANC","Histologie et histophysiologie du pancréas","new","","CM10-Nutri"],
+["#","Évaluation & dépistage"],
+["EVAL","Évaluation de l’état nutritionnel, dénutrition (A. Broussier)","new","🔥 chiffres","CM6_NUTRI"],
+["PROT","Profil protéique (S. Moutereau)","new","","CM8-Nutri"],
+["PNUT","Profil nutritionnel (S. Moutereau)","new","","CM9-Nutri"],
+["#","Pathologies"],
+["FER","Métabolisme martial (S. Moutereau)","new","","CM1-Nutri"],
+["OBES","Obésité (C. Droumaguet)","new","","CM3-Nutri"],
+["DIAB","Diabète, hypoglycémie (C. Droumaguet)","new","","CM4-Nutri"],
+["DYSL","Dyslipidémies (S. Loric)","new","","CM13-Nutri"],
+["#","Thérapeutique"],
+["ADIAB","Pharmacologie des antidiabétiques (Dr Barau)","new","","CM12-Nutri"],
+["HYPOL","Pharmacologie des hypolipémiants (Dr Barau)","new","","CM11-Nutri"]]},
+
+{id:"immuno",n:"Immunologie",e:"🛡️",c:"#3b82f6",g:"linear-gradient(135deg,#93c5fd,#3b82f6)",grp:"plaisir",
+ann:"30 QCM dont ~10 QRU en 30 min le 7 janvier : 1 min par QCM. C’est la 1re épreuve de la journée.",
+att:["L’examen couvre les 14 chapitres. Cours 1 à 8 déjà vus (CC1) → réactivation rapide.","Cours 9 à 14 nouveaux : c’est là que sont tes points à gagner.","Le cours 11 (cours enregistré) = 2 ronéos : 11a ontogénie B, 11b activation B.","Le cours 14 (2h) fait la synthèse de tout : garde-le pour la fin.","QRU = une seule bonne réponse : lis bien chaque consigne."],
+meth:["Immuno = des cellules qui parlent entre elles : schémas « qui active qui ».","Après chaque cours : 10 QCM avec quelques QRU."],
+lie:["Cours 7 inflammation ↔ Nutrition (CRP, profil protéique)","Cours 12 immunité muqueuse ↔ Digestif C16","Cours 2 HLA ↔ 3 ↔ 9"],
+cs:[["#","Partie 1 · vue au CC1 (cours 1 à 8)"],
+["1","Structure et organisation générale du système immunitaire (A. Claudel)","vu","","IMMUNO-CM1.A + CM1.B"],
+["2","Le complexe majeur d’histocompatibilité humain (HLA) (A. Claudel)","vu","","IMMUNO-CM2"],
+["3","Origine, différenciation et répertoire lymphocytaire T (A. Claudel)","vu","","IMMUNO-CM3"],
+["4","Notion d’antigène et d’immunorécepteurs (V. Molinier-Frenkel)","vu","","IMMUNO-CM4"],
+["5","Anticorps : modalités de reconnaissance de l’Ag, fonctions (V. Molinier-Frenkel)","vu","","IMMUNO-CM5"],
+["6","Les récepteurs innés solubles et membranaires (V. Molinier-Frenkel)","vu","","IMMUNO-CM6"],
+["7","La réaction inflammatoire (S. Hüe)","vu","","IMMUNO-CM7"],
+["8","Les cellules dendritiques (S. Hüe)","vu","","IMMUNO-CM8"],
+["#","Partie 2 · nouvelle (cours 9 à 14)"],
+["9","Les sous-populations T CD4⁺ (T auxiliaires et T régulateurs) (S. Le Gouvello)","new","🔥","IMMUNO-CM9"],
+["10","Les lymphocytes cytotoxiques (NK, T cytotoxiques) (MH Delfau-Larue)","new","🔥","IMMUNO-CM10"],
+["11","Lymphopoïèse B, médullaire et post-médullaire (MH Delfau-Larue)","new","","IMMUNO-CM11a + CM11b"],
+["12","Immunité muqueuse (S. Hüe)","new","","IMMUNO-CM12"],
+["13","Tolérance immunitaire centrale et périphérique (S. Hüe)","new","","IMMUNO-CM13"],
+["14","Réponses aux pathogènes, immunité anti-infectieuse — 2h (V. Molinier-Frenkel)","new","🔥 synthèse","IMMUNO-CM14"],
+["#","ED (Wooclap)"],
+["ED2-3","ED2 + ED3 : fiches de synthèse finales","new","🎯 révision","IMMUNO-ED2 + ED3"]]},
+
+{id:"biopath",n:"Imagerie",e:"🩻",c:"#8b5cf6",g:"linear-gradient(135deg,#c4b5fd,#8b5cf6)",grp:"plaisir",
+ann:"C’est surtout du COURS. Épreuve « Imagerie 1 – Illustrations et moyens d’exploration » : 45 min le 7 janvier après-midi (Dr Bapst).",
+att:["Ordre des profs (Cristolink) : Échographie → Radiologie interventionnelle → TDM et IRM → Médecine nucléaire → Ostéo-articulaire → Radioprotection → Neuro-ORL → Abdomen et pelvis.","Les rayons X ne sont pas un cours : c’est ce qu’utilisent certaines techniques (radio, radiologie interventionnelle, TDM). L’écho (ultrasons) et l’IRM (champ magnétique) n’en utilisent PAS.","Révise chaque cours avec son ED juste après.","Radioprotection : notions simples et très « QCMables ».","Tu as eu 14 au CC : bonnes bases, ne te sur-investis pas."],
+meth:["Demande un grand tableau comparatif Écho / RX / TDM / IRM / Scinti / TEP / Radiothérapie à la fin.","Fais le corrigé de l’ED4 comme une série de QCM."],
+lie:["Abdomen ↔ Digestif (urgences, imagerie)","Thorax ↔ Respi (radiographie)","Neuro-ORL ↔ Sémio neuro"],
+cs:[["#","① Échographie (Dr Mulé)"],
+["ECHO","Techniques radiologiques : ultrasons + ED Ultrasons","vu","🔊 pas de RX","BIOPATH-CM1 + ED1"],
+["#","② Rayons X · radiologie interventionnelle"],
+["RXI","ED Rayons X et radiologie interventionnelle","vu","☢️ RX","BIOPATH-CM2"],
+["#","③ TDM et IRM"],
+["TDM","Cours Rayons X – TDM + ED TDM (Dr Marchi)","vu","☢️ RX + contraste","BIOPATH-CM2 (partie TDM) + ED2"],
+["IRM","IRM, les bases (Dr Mulé) + ED IRM (Dr Marchi)","vu","🧲 pas de RX","BIOPATH-CM3a + ED3"],
+["#","④ Médecine nucléaire"],
+["SCINTI","Scintigraphie","new","☢️ traceur","BIOPATH-CM4"],
+["TEP","TEP (tomographie par émission de positons)","new","☢️ 18FDG","BIOPATH-CM3b"],
+["RTH","Radiothérapie","new","☢️ traitement","BIOPATH-CM3c"],
+["ED4","ED4 Médecine nucléaire + corrigé de l’ED4","new","🎯 corrigé","BIOPATH-ED4"],
+["#","⑤ Imagerie ostéo-articulaire"],
+["OSTEO","ED ostéo-articulaire","new","","BIOPATH-ED5"],
+["#","⑥ Radioprotection"],
+["RP","Radioprotection","new","🔥","BIOPATH-ED6"],
+["#","⑦ Neuro-ORL"],
+["NEURO","ED Neuroradiologie (Scarcia)","new","","BIOPATH-ED7"],
+["#","⑧ Imagerie abdomen et pelvis"],
+["ABDO","Imagerie abdomen et urologie","new","","BIOPATH-ED8"],
+["THX","ED Thorax (Lazzarelli)","new","","BIOPATH-ED9"]]},
+
+{id:"ci",n:"Compétences info",e:"📘",c:"#06b6d4",g:"linear-gradient(135deg,#67e8f9,#06b6d4)",grp:"plaisir",
+ann:"Épreuve de 30 min le 7 janvier après-midi (M. Moura, Mme Ronat). Matière « bibliothèque » : courte, mais des points faciles.",
+att:["Envoie-moi une capture des cours sur Cristolink pour que j’ajoute les vrais titres.","Pas de brouillon, comme pour les autres épreuves."],
+meth:["Une fiche ⚡ Express pour tout le contenu, puis des séries de QCM.","Ne lui donne pas plus de 2-3 séances au total."],
+lie:["Utile pour toute ta recherche documentaire (bibliothèques, bases de données)."],
+cs:[["#","Compétences informationnelles (M. Moura, Mme Ronat)"],
+["CI","Cours du prof : recherche documentaire / bibliothèque","new","📄 PDF prof","PDF du prof sur Cristolink"],
+["CI-QCM","Entraînement QCM sur tout le contenu","new","🎯",""]]}
+];
+const SM={};SUBJ.forEach(s=>SM[s.id]=s);
+const ALL=[];SUBJ.forEach(s=>{s.items=s.cs.filter(c=>c[0]!=="#");s.items.forEach((c,i)=>ALL.push({id:s.id+"|"+c[0],sid:s.id,code:c[0],t:c[1],tag0:c[2],fl:c[3]||"",ron:c[4]||"",ord:i}))});
+const CM={};ALL.forEach(c=>CM[c.id]=c);
+const IDS=sid=>SM[sid].items.map(c=>sid+"|"+c[0]);
+const FEAR=["semio","gastro","pneumo"],PL=["nutri","immuno","biopath"];
+const STL=["○","📝","✍️","🔁","✅","🎯"];
+const STN=["À faire","Fiche ChatGPT créée","QCM faits","QCM refaits","Je connais bien","Annales faites"];
+const STC=["#ddd","#3b82f6","#f59e0b","#8b5cf6","#10b981","#ec4899"];
+
+/* ============ EXAMENS DU 7 JANVIER ============
+   Mi-parcours : 105 QCM en 80 min = 46 s/QCM. Janvier : immuno 30 QCM en 30 min = 60 s/QCM. */
+const EXAMS=[
+{sid:"immuno",ue:"UE Système immunitaire",prof:"Dr Molinier-Frenkel",min:30,bloc:"M",mid:15,lo:30,hi:30,def:30,note:"30 QCM confirmés (dont ~10 QRU)"},
+{sid:"gastro",ue:"UE Appareil digestif",prof:"Pr Laurent, Pr Uzzan",min:45,bloc:"M",mid:15,lo:45,hi:59,def:52,note:""},
+{sid:"semio",ue:"UE Sémiologie générale",prof:"Pr Khellaf",min:40,bloc:"M",mid:15,lo:40,hi:52,def:46,note:""},
+{sid:"pneumo",ue:"UE Appareil respiratoire",prof:"Dr Carteaux, Pr Mekontso",min:30,bloc:"M",mid:15,lo:30,hi:45,def:45,note:"Le guide de l’UE annonce 45 QCM → 40 s/QCM : le plus serré"},
+{sid:"biopath",ue:"UE Imagerie 1",prof:"Dr Bapst",min:45,bloc:"A",mid:15,lo:45,hi:59,def:52,note:""},
+{sid:"ci",ue:"Compétences informationnelles",prof:"M. Moura, Mme Ronat",min:30,bloc:"A",mid:0,lo:30,hi:39,def:35,note:"Pas à la mi-parcours"},
+{sid:"nutri",ue:"Nutrition",prof:"M. Loric, M. Bastard",min:30,bloc:"A",mid:10,lo:30,hi:39,def:35,note:""}];
+const EXM={};EXAMS.forEach(e=>EXM[e.sid]=e);
+
+/* ============ ÉTAT ============ */
+let S=load()||{};
+S.st=S.st||{};S.tag=S.tag||{};S.star=S.star||{};S.days=S.days||{};S.park=S.park||[];S.ann=S.ann||{};S.qcm=S.qcm||{};
+S.set=S.set||{target:"2026-12-31",bnf:false,int:"normal"};if(!S.set.theme)S.set.theme="light";S.min=S.min||0;S.bag=S.bag||{};S.defi=S.defi||{};S.nq=S.nq||{};S.res=S.res||[];S.blanc=S.blanc||0;
+if(!S.todo)S.todo=[
+{t:"🏛️ Demander le Pass BnF GRATUIT à l’accueil (Hall Est) — notification Crous + carte étudiante + pièce d’identité",d:false},
+{t:"📱 Télécharger l’app Bpi Lumière (ticket gratuit obligatoire avant 20h) + l’app Affluences",d:false},
+{t:"💪 Passer à On Air AVANT le 31 décembre pour utiliser le Pass’Sport (50 €) — demander s’ils le déduisent des prochaines mensualités",d:false},
+{t:"💼 Medisup : mer. 23 et mar. 29 déc., reprographie 13h–17h30 à Bastille (déjà dans le calendrier ✓)",d:false},
+{t:"🍱 Faire des courses pour les box repas de la semaine",d:false},
+{t:"🔋 Prendre une batterie externe pour l’iPad",d:false}];
+if(!S.v10){S.v10=1;S.todo=S.todo.filter(x=>x.t.indexOf("7 et le 8")<0);
+ S.todo.unshift({t:"📘 Envoyer une capture des cours de Compétences informationnelles (Cristolink)",d:false});
+ S.todo.unshift({t:"🩺 Jeudi 7 janvier : TOUT le même jour — convocation 8h30 (Amphis 1-4), puis 13h30. Vérifier le trajet la veille.",d:false});
+ Object.keys(S.days).forEach(k=>{if(S.days[k])delete S.days[k].plan})}
+save();
+const tagOf=id=>S.tag[id]||(CM[id]?CM[id].tag0:"new");
+const stOf=id=>S.st[id]||0;
+const durOf=id=>tagOf(id)==="vu"?25:50;
+
+/* ============ THÈME ============ */
+const THL={light:"☀️ Clair",dark:"🌙 Sombre",auto:"📱 Auto"};
+function applyTheme(){const t=S.set.theme||"light";let d=t==="dark";if(t==="auto"){try{d=window.matchMedia("(prefers-color-scheme: dark)").matches}catch(e){}}document.body.classList.toggle("dark",d);const b=document.getElementById("thb");if(b)b.textContent=THL[t]}
+function cycleTheme(){const o=["light","dark","auto"];S.set.theme=o[(o.indexOf(S.set.theme||"light")+1)%3];save();applyTheme();toast(THL[S.set.theme])}
+try{window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change",applyTheme)}catch(e){}
+
+/* ============ DATES ============ */
+function kOf(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function dOf(k){const[a,b,c]=k.split("-").map(Number);return new Date(a,b-1,c)}
+const RANGE=[];(function(){let d=new Date(2026,11,18);while(d<=new Date(2027,0,7)){RANGE.push(kOf(d));d.setDate(d.getDate()+1)}})();
+function todayK(){const t=kOf(new Date());return RANGE.includes(t)?t:(t<RANGE[0]?RANGE[0]:RANGE[RANGE.length-1])}
+const JOURS=["dimanche","lundi","mardi","mercredi","jeudi","vendredi","samedi"],MOIS=["janv.","févr.","mars","avr.","mai","juin","juil.","août","sept.","oct.","nov.","déc."];
+function nice(k){const d=dOf(k);return JOURS[d.getDay()]+" "+d.getDate()+" "+MOIS[d.getMonth()]}
+
+/* ============ MODES DE JOURNÉE ============ */
+const MODES={
+bu:{e:"📚",l:"Grosse journée BU"},
+work13:{e:"💼",l:"Medisup reprographie 13h–17h30 (Bastille)"},
+work1330:{e:"🖊️",l:"Medisup correction 13h30–18h"},
+half:{e:"🌗",l:"Demi-journée + ménage"},
+short:{e:"⏳",l:"Journée courte (fêtes)"},
+light:{e:"☕",l:"Dimanche léger"},
+blancM:{e:"🌅",l:"Épreuve blanche bloc du matin"},
+blancA:{e:"🌇",l:"Épreuve blanche bloc de l’après-midi"},
+annales:{e:"🎯",l:"Séries de QCM & étoiles"},
+off:{e:"🎄",l:"Off / repos"},
+exam:{e:"🩺",l:"Partiels"}};
+const NOCOURS=["off","exam","annales","blancM","blancA"];
+function defMode(k){const md=k.slice(5);if(md==="01-07")return"exam";if(md==="01-04")return"blancM";if(md==="01-05")return"blancA";if(md==="01-06")return"annales";if(md==="12-23"||md==="12-29")return"work13";if(md==="12-25"||md==="01-01")return"off";if(md==="12-24"||md==="12-31")return"short";const w=dOf(k).getDay();if(w===6)return"half";if(w===0)return"light";return"bu"}
+function defSport(k){const w=dOf(k).getDay(),m=defMode(k);return[1,3,5].includes(w)&&!["off","exam","short","work13","annales"].includes(m)}
+function D(k){return S.days[k]||(S.days[k]={})}
+function modeOf(k){const m=S.days[k]&&S.days[k].mode;return(m&&MODES[m])?m:defMode(k)}
+function sportOf(k){const d=S.days[k];return d&&d.sport!==undefined?d.sport:defSport(k)}
+
+/* ============ BIBLIOTHÈQUES ============ */
+const LIBS={
+bpi:{n:"Bpi Lumière",e:"💡",c:"#f59e0b",open:"12h",adr:"Bâtiment Lumière, 40 avenue des Terroirs de France, 75012 Paris — 2e étage",metro:"Métro 14 — Cour Saint-Émilion",from:"Depuis le 19e : ligne 7 jusqu’à Châtelet → ligne 14 jusqu’à Cour Saint-Émilion. Depuis Bastille (taf) : ligne 1 jusqu’à Gare de Lyon → ligne 14 (≈ 15 min). À vérifier sur Citymapper.",h:"Lundi, mercredi → vendredi 12h–22h · samedi, dimanche et jours fériés 11h–22h · FERMÉE le mardi",fetes:"Ferme à 19h les 24 et 31 déc. · fermée le 25 déc. et le 1er janv. (à revérifier la veille)",tips:["Gratuite, SANS carte et SANS inscription.","Seul truc à faire : un ticket gratuit est obligatoire avant 20h → app Bpi Lumière ou bornes à l’entrée.","Wi-Fi libre, prises aux tables, cafétéria sur place.","Il y aura du monde pendant les vacances : regarde l’affluence sur l’app Affluences.","Ferme à 22h : parfait pour tes soirées jusqu’à 20h–21h."]},
+bnf:{n:"BnF François-Mitterrand",e:"🏛️",c:"#8b5cf6",open:"10h",adr:"Quai François-Mauriac, 75013 Paris — accueil dans le Hall Est",metro:"Métro 14 ou RER C — Bibliothèque François-Mitterrand",from:"Depuis le 19e : ligne 7 jusqu’à Châtelet → ligne 14 (≈ 35–45 min). Depuis Bastille : ligne 1 jusqu’à Gare de Lyon → ligne 14. À vérifier sur Citymapper.",h:"Mardi → samedi 10h–20h · dimanche 13h–19h · FERMÉE le lundi",fetes:"Fermée les jours fériés (25 déc., 1er janv.) · horaires réduits possibles les 24 et 31 : vérifie la veille sur bnf.fr",tips:["Sans Pass : entrée GRATUITE à partir de 17h (sauf lundi), avec un ticket à retirer à l’accueil du Hall Est.","Avec le Pass (gratuit pour toi, boursière) : entrée dès 10h.","Grande, calme, beaucoup de places : idéale pour les grosses journées.","Repère une table près d’une prise pour l’iPad."]},
+cite:{n:"Bibliothèque de la Cité des sciences",e:"🔭",c:"#10b981",open:"12h",adr:"30 avenue Corentin-Cariou, 75019 Paris (dans ton arrondissement !)",metro:"Métro 7 — Porte de la Villette · Tram T3b",from:"Tout près de chez toi : 10–25 min.",h:"Mardi → dimanche 12h–18h45 · FERMÉE le lundi",fetes:"Fermée 25 déc. et 1er janv. · ferme à 16h30 les 24 et 31 déc.",tips:["Gratuite, sans inscription.","Ferme tôt (18h45) : termine ta journée avec les QCM à la maison.","Plan B parfait le mardi (Bpi fermée) ou le dimanche."]},
+home:{n:"Chez toi (plan B)",e:"🏠",c:"#ec4899",open:"—",adr:"Ton bureau, pas ton lit 😉",metro:"—",from:"0 min de trajet = 0 excuse.",h:"Quand tout est fermé, fatigue extrême, ou épreuve blanche au calme",fetes:"",tips:["Téléphone dans une autre pièce pendant chaque bloc.","Bureau rangé, fenêtre ouverte 5 min, tenue « dehors ».","Interdit : réviser dans le lit."]}};
+function libFor(k){const md=k.slice(5),w=dOf(k).getDay(),m=modeOf(k),b=S.set.bnf;
+ if(m==="off"||m==="exam"||md==="12-25"||md==="01-01")return["home",null];
+ if(m.startsWith("work"))return b?["bnf","home"]:["home","bnf"];
+ if(m==="blancM"||m==="blancA")return["home",b?"bnf":"bpi"];
+ if(w===1)return["bpi","home"];
+ if(w===2)return["bnf","cite"];
+ if(md==="12-24"||md==="12-31")return["bpi","cite"];
+ if(w===0)return b?["bnf","cite"]:["cite","bpi"];
+ return b?["bnf","bpi"]:["bpi","bnf"]}
+function libSel(k){const d=S.days[k];return(d&&d.lib&&LIBS[d.lib])?d.lib:libFor(k)[0]}
+
+/* ============ CRÉNEAUX ============ */
+const MULT={ambi:1.2,normal:1,mini:.5};
+function slotsOf(k){const m=modeOf(k),lib=libSel(k),noon=LIBS[lib].open==="12h",tue=dOf(k).getDay()===2;
+ const A={
+ bu:noon?[["matin","☀️ Début (matière qui fait peur)","12h00 → 14h30",140,"peur"],["aprem","🌤️ Après-midi (matière plaisir)","15h00 → 18h00",160,"plaisir"],["soir","🌙 Soir (2e matière peur)","18h30 → 20h30",110,"peur2"],["qcm","🎯 QCM du jour","20h30 → 21h00",0,"qcm"]]
+   :[["matin","☀️ Matin (matière qui fait peur)","10h00 → 13h00",150,"peur"],["aprem","🌤️ Après-midi (matière plaisir)","13h45 → 17h15",160,"plaisir"],["soir","🌙 Fin de journée (2e matière peur)","17h30 → 20h00",120,"peur2"],["qcm","🎯 QCM du jour","20h00 → 20h30",0,"qcm"]],
+ work13:[["matin","☀️ Matin (matière qui fait peur)","10h00 → 12h00",110,"peur"],["lunch","🍱 Box au Port de l’Arsenal (Bastille)","12h15 → 12h50",0,"lunch"],["work","💼 Medisup — reprographie (Bastille)","13h00 → 17h30",0,"work"],
+   tue?["soir","🌙 Soir à la BnF (gratuit dès 17h) ou maison","18h00 → 20h00",100,"vu"]:["soir","🌙 Soir à la 💡 Bpi Lumière (cours déjà vus)","18h00 → 21h00",120,"vu"],["qcm","🎯 QCM dans le métro","trajets",0,"qcm"]],
+ work1330:[["matin","☀️ Matin avant le travail","9h30 → 12h45",160,"peur"],["work","🖊️ Medisup (correction)","13h30 → 18h00",0,"work"],["soir","🌙 Soir à la maison (cours déjà vu)","19h15 → 20h30",50,"vu"],["qcm","🎯 QCM sur le téléphone","métro + pause",0,"qcm"]],
+ half:[["matin","☀️ Matin à la BU","10h00 → 13h00",150,"peur"],["life","🧹 Ménage, courses, box de la semaine","après-midi",0,"life"],["qcm","🎯 20 min de QCM","le soir",0,"qcm"]],
+ short:noon?[["matin","☀️ Début","12h00 → 14h30",130,"peur"],["aprem","🌤️ Après-midi","15h00 → 17h00",100,"plaisir"],["life","🎄 Fête / famille","après 17h",0,"life"]]
+   :[["matin","☀️ Matin","10h00 → 12h30",130,"peur"],["aprem","🌤️ Début d’après-midi","13h15 → 15h00",90,"plaisir"],["life","🎄 Fête / famille","après 15h",0,"life"]],
+ light:[["aprem","☕ Session douce","14h00 → 16h00",100,"plaisir"],["qcm","🎯 Série de 15 QCM chronométrée","16h30 → 17h30",0,"series"],["life","💆 Repos + préparer la semaine","soir",0,"life"]],
+ blancM:[["b1","🌅 Épreuve blanche — bloc du matin (2h25 sans pause)","9h00 → 11h35",0,"blancM"],["b2","🔍 Correction + ⭐ sur les cours ratés","13h00 → 16h00",0,"star"],["b3","⏱️ Séries de 15 QCM — matières de l’après-midi","16h30 → 18h30",0,"series"]],
+ blancA:[["b1","🔁 Retravailler les ⭐ du bloc du matin","9h30 → 12h30",0,"star"],["b2","🌇 Épreuve blanche — bloc de l’après-midi (1h45)","14h00 → 15h55",0,"blancA"],["b3","🔍 Correction + ⭐","16h15 → 18h30",0,"star"]],
+ annales:[["a1","⏱️ Séries de 15 QCM chronométrées — matières faibles","10h00 → 12h30",0,"series"],["a2","⭐ Revoir tes étoiles et tes erreurs (rien de nouveau)","14h00 → 17h00",0,"star"],["a3","🌙 Veille du partiel","soir",0,"veille"]],
+ off:[["life","🎄 Journée off","recharge-toi, c’est prévu dans le plan",0,"life"]],
+ exam:[["examday","🩺 Partiels — tout aujourd’hui","8h30 → 15h55",0,"examday"]]};
+ return A[m]}
+
+function pending(sid,used,skip,onlyVu){return IDS(sid).filter(id=>stOf(id)===0&&!used.has(id)&&!skip.includes(id)&&(!onlyVu||tagOf(id)==="vu"))}
+function pickSubj(type,i,used,skip,excl){
+ if(type==="vu"){for(const s of SUBJ){if(pending(s.id,used,skip,true).length)return s.id}return pickSubj("peur",i,used,skip,excl)}
+ const list=type==="plaisir"?PL:FEAR,off=type==="peur2"?1:0;
+ for(let j=0;j<3;j++){const sid=list[(i+off+j)%3];if(!excl.includes(sid)&&pending(sid,used,skip).length)return sid}
+ for(const s of SUBJ){if(!excl.includes(s.id)&&pending(s.id,used,skip).length)return s.id}
+ return null}
+function fill(sid,budget,used,skip,onlyVu){const out=[];let t=0;if(!sid)return out;
+ for(const id of pending(sid,used,skip,onlyVu)){const d=durOf(id);if(out.length&&t+d>budget)break;out.push(id);used.add(id);t+=d;if(t>=budget)break}return out}
+function planKey(k){return"v10|"+modeOf(k)+"|"+libSel(k)+"|"+S.set.int}
+function genPlan(k){const i=RANGE.indexOf(k),d=D(k),skip=d.skip||[],used=new Set(),excl=[],mult=MULT[S.set.int]||1;
+ d.plan=slotsOf(k).map(s=>{let sid=null,ids=[];
+  if(["peur","peur2","plaisir","vu"].includes(s[4])){sid=pickSubj(s[4],i,used,skip,excl);if(sid&&s[4]!=="vu")excl.push(sid);ids=fill(sid,s[3]*mult,used,skip,s[4]==="vu")}
+  return{key:s[0],l:s[1],t:s[2],type:s[4],sid,ids,b:s[3]}});
+ d.planMode=planKey(k);save()}
+function planOf(k){const d=D(k);if(!d.plan||d.planMode!==planKey(k))genPlan(k);d.plan.forEach(p=>{p.ids=p.ids.filter(x=>CM[x])});return d.plan}
+
+/* ============ RYTHME ============ */
+function remainingMin(){return ALL.filter(c=>stOf(c.id)===0).reduce((a,c)=>a+durOf(c.id),0)}
+function capacity(from,to){let t=0;const mult=MULT[S.set.int]||1;RANGE.forEach(k=>{if(k>=from&&k<=to)slotsOf(k).forEach(s=>{if(["peur","peur2","plaisir","vu"].includes(s[4]))t+=s[3]*mult})});return t}
+function rhythm(){const k=todayK(),rem=remainingMin(),cap=capacity(k,S.set.target),left=ALL.filter(c=>stOf(c.id)===0).length;
+ let days=RANGE.filter(x=>x>=k&&x<=S.set.target&&!NOCOURS.includes(modeOf(x))).length||1;
+ const per=Math.ceil(left/days);
+ if(left===0)return{ok:true,msg:"🎉 Tous les cours sont lancés ! Place aux QCM chronométrés et aux épreuves blanches.",per:0};
+ if(rem<=cap)return{ok:true,msg:"✅ Tu es dans les temps pour finir les cours à la date choisie. Continue !",per};
+ return{ok:false,msg:"⚡ Il faut accélérer un peu : passe en 🚀 ambitieuse, ou ajoute 1 cours par jour avec ＋.",per}}
+
+/* ============ BOOST, DÉFIS, SÉRIE ============ */
+const BOOST=[
+["Un cours à la fois. Juste le prochain.","Tu n’as pas besoin de motivation pour commencer : commence, et la motivation arrive."],
+["Fini > parfait.","Un cours lu à 80 % aujourd’hui vaut mieux qu’un cours parfait jamais terminé."],
+["Tu ne rattrapes rien, tu avances.","Chaque pastille cochée, ce sont des points le 7 janvier."],
+["Les détails, c’est pour les QCM.","Lis vite, teste-toi, et laisse les QCM te dire ce qui manque."],
+["La future toi du 7 janvier te remercie.","Elle arrive sereine parce que toi, aujourd’hui, tu es sortie travailler."],
+["50 minutes. Pas une de plus.","Puis 10 minutes de pause. Ton cerveau adore les fins prévisibles."],
+["Tu t’es évadée ? Normal.","Note la pensée dans le parking, et reviens. C’est ça, la compétence."],
+["Tu es en 2e année de médecine.","Tu as déjà survécu à pire que deux semaines de révisions. Tu vas gérer 💪"],
+["Commence par le plus petit pas.","Ouvre la ronéo. Juste ça. Le reste suit."],
+["40 secondes par QCM.","Chaque série chronométrée rend le jour J plus facile."]];
+function boost(){const i=(new Date().getDate()+new Date().getHours())%BOOST.length;return BOOST[i]}
+const DEFIS=["Faire 2 cours avant 13h ⏰","Finir la journée avec une série de 15 QCM chronométrée ⏱️","Zéro réseau social avant la pause déj 📵","Créer 4 fiches ChatGPT aujourd’hui 📝","Faire un cours de la matière qui te fait le plus peur en PREMIER 🧠","Mettre ⭐ sur tes 3 cours les plus flous","Refaire les QCM d’un cours d’hier 🔁","Tenir 3 blocs de 50 min d’affilée (avec pauses) ⏱️","Faire une annale de respi ou de nutrition 📄","Arriver à la BU avant 11h 🚪"];
+function defiOf(k){return DEFIS[RANGE.indexOf(k)%DEFIS.length]}
+function streak(){let n=0;const t=todayK();const list=RANGE.filter(x=>x<=t).reverse();for(const x of list){if(S.days[x]&&S.days[x].out)n++;else if(x===t)continue;else break}return n}
+
+/* ============ UI UTILITAIRES ============ */
+function toast(t){const e=document.createElement("div");e.className="toast";e.textContent=t;document.body.appendChild(e);setTimeout(()=>e.remove(),2200)}
+function confetti(){const em=["🎉","✨","💖","🌈","⭐","🩺","💜"];for(let i=0;i<34;i++){const e=document.createElement("div");e.className="conf";e.textContent=em[i%em.length];e.style.left=Math.random()*100+"vw";e.style.animationDelay=Math.random()*.6+"s";e.style.fontSize=(16+Math.random()*16)+"px";document.body.appendChild(e);setTimeout(()=>e.remove(),2600)}}
+function copyTxt(t){const fb=()=>{const a=document.createElement("textarea");a.value=t;a.style.position="fixed";a.style.opacity="0";document.body.appendChild(a);a.focus();a.select();try{document.execCommand("copy");toast("📋 Copié ! Colle-le dans ChatGPT")}catch(e){toast("Sélectionne le texte et copie-le à la main")}a.remove()};
+ try{if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(()=>toast("📋 Copié ! Colle-le dans ChatGPT"),fb)}else fb()}catch(e){fb()}}
+function modal(html){document.getElementById("modalRoot").innerHTML=`<div class="modal" onclick="if(event.target===this)closeModal()"><div class="sheet">${html}<div style="height:10px"></div><button class="btn ghost" style="width:100%" onclick="closeModal()">Fermer</button></div></div>`}
+function closeModal(){document.getElementById("modalRoot").innerHTML=""}
+function pct(a,b){return b?Math.round(a*100/b):0}
+function subjStats(sid){const ids=IDS(sid);const n=ids.length,lu=ids.filter(i=>stOf(i)>=1).length,ok=ids.filter(i=>stOf(i)>=4).length,pts=ids.reduce((a,i)=>a+stOf(i),0);return{n,lu,ok,pts}}
+function fmt(s){s=Math.max(0,Math.round(s));return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")}
+
+/* ============ ACTIONS COURS ============ */
+const STMSG=["↺ Remis à zéro","📝 Fiche créée — maintenant les QCM !","✍️ QCM faits — bien joué !","🔁 QCM refaits — ça rentre 💪","✅ Tu connais bien ce cours ! 💖","🎯 Annales faites — niveau boss 👑"];
+function cycle(id,ev){if(ev)ev.stopPropagation();const v=(stOf(id)+1)%6;S.st[id]=v;save();if(v>=4)confetti();toast(STMSG[v]);render()}
+function toggleTag(id,ev){if(ev)ev.stopPropagation();S.tag[id]=tagOf(id)==="vu"?"new":"vu";save();render()}
+function toggleStar(id,ev){if(ev)ev.stopPropagation();S.star[id]=!S.star[id];save();render()}
+function itemHTML(id,opts={}){const c=CM[id];if(!c)return"";const s=stOf(id),tg=tagOf(id);
+ return`<div class="item"><button class="pas s${s}" onclick="cycle('${id}',event)" title="${STN[s]}">${STL[s]}</button>
+ <div class="tt">${opts.subj?`<span style="color:${SM[c.sid].c};font-weight:900">${SM[c.sid].e} </span>`:""}<b>${c.code}</b> ${c.t}<br>
+ <span class="tag ${tg}" onclick="toggleTag('${id}',event)">${tg==="vu"?"🔁 déjà vu · 25 min":"🆕 nouveau · 50 min"}</span>${c.fl?`<span class="tag fl">${c.fl}</span>`:""}${s?`<span class="tag stt">${STL[s]} ${STN[s]}</span>`:""}
+ ${c.ron?`<br><span class="tag ron">📄 Pour l’IA : ${c.ron}</span>`:""}
+ <div class="lvl">${[1,2,3,4,5].map(n=>`<i style="${s>=n?"background:"+STC[n]:""}"></i>`).join("")}</div></div>
+ <button class="x" onclick="toggleStar('${id}',event)">${S.star[id]?"⭐":"☆"}</button>${opts.rm?`<button class="x" onclick="rmItem('${opts.k}','${opts.slot}','${id}')">✕</button>`:""}</div>`}
+
+/* ============ NAVIGATION ============ */
+const TABS=[["today","🧭","Aujourd’hui"],["subj","📚","Matières"],["plan","🗓️","Planning"],["exam","🩺","Chronos examen"],["focus","⏱️","Focus"],["qcm","✍️","Annales"],["prompts","💬","Prompts"],["libs","📍","Biblios"],["badges","🏅","Badges"],["sport","💪","Sport & vie"],["todo","📌","Pense-bête"],["method","🧠","Méthode"],["stats","📈","Progrès"],["set","⚙️","Réglages"]];
+let TAB="today",VIEW=todayK(),CUR=null,SEL=todayK();
+function go(t){TAB=t;if(t!=="subj")CUR=null;render();window.scrollTo(0,0)}
+function renderNav(){document.getElementById("nav").innerHTML=TABS.map(t=>`<button class="${TAB===t[0]?"on":""}" onclick="go('${t[0]}')"><span class="e">${t[1]}</span>${t[2]}</button>`).join("")}
+function render(){renderNav();const m=document.getElementById("main");try{m.innerHTML=V[TAB]()}catch(e){m.innerHTML=`<div class="card">😕 Petit bug d’affichage : ${e.message}<br><button class="btn" onclick="go('today')">Revenir</button></div>`}if(TAB==="focus")tick();if(TAB==="exam")exUpd()}
+
+/* ============ VUES ============ */
+const V={};
+
+/* ---- AUJOURD'HUI ---- */
+function wakeLines(k){const m=modeOf(k),lib=LIBS[libSel(k)],sp=sportOf(k);let L=[];
+ if(m==="off")return L;
+ if(m==="exam")return["🌙 La veille : couchée vers 22h30, tenue et sac prêts, trajet vérifié","⏰ 7h00 réveil","🍳 Petit-déj + gourde (pas de brouillon ni de matériel autorisé)","🚇 Départ pour être aux Amphis 1-4 à 8h30 (convocation)"];
+ L.push("🌙 La veille : couchée vers 23h, sac + box prêts (voir 💪 Sport & vie)");
+ if(m==="blancM")L.push("⏰ 8h00 réveil — l’épreuve blanche commence à 9h00 comme le vrai jour");
+ else if(sp){L.push("⏰ 7h30 réveil (créneau souple 7h15–8h)");L.push("💪 8h00 → 9h00 On Air (si tu n’y vas pas : tant pis, pas de culpabilité)");L.push("🚿 9h00 douche, petit-déj, box dans le sac")}
+ else L.push("⏰ 8h30 réveil (créneau souple 8h–9h30 — arriver un peu plus tard ≠ journée ratée)");
+ if(m.startsWith("work"))L.push(S.set.bnf?"🚇 9h20 départ → 🏛️ BnF (ouverture 10h), iPad + carnet + box dans le sac":"🏠 Matin à la maison (sans Pass, la BnF n’est ouverte qu’à partir de 17h) — départ 12h pour Bastille");
+ else if(!["light","blancM","blancA","annales"].includes(m)&&lib.open!=="—")L.push(`🚇 Départ ~${lib.open==="10h"?"9h20":"11h15"} → ${lib.e} ${lib.n} (ouverture ${lib.open})${libSel(k)==="bpi"?" · 🎟️ prends ton ticket dans l’app":""}`);
+ return L}
+function slotColor(s){if(s.sid)return SM[s.sid].g;return{qcm:"linear-gradient(135deg,#f472b6,#a855f7)",series:"linear-gradient(135deg,#06b6d4,#3b82f6)",work:"linear-gradient(135deg,#64748b,#334155)",lunch:"linear-gradient(135deg,#fbbf24,#f97316)",life:"linear-gradient(135deg,#fda4af,#fb7185)",veille:"linear-gradient(135deg,#818cf8,#6366f1)",blancM:"linear-gradient(135deg,#f97316,#ef4444)",blancA:"linear-gradient(135deg,#3b82f6,#8b5cf6)",examday:"linear-gradient(135deg,#ec4899,#8b5cf6)",star:"linear-gradient(135deg,#eab308,#f59e0b)"}[s.type]||"linear-gradient(135deg,#a78bfa,#8b5cf6)"}
+function blocList(b){return EXAMS.filter(e=>e.bloc===b).map(e=>SM[e.sid].e+" "+SM[e.sid].n+" "+e.min+" min").join(" → ")}
+function slotBody(k,s){
+ if(s.type==="qcm")return`<div class="small">Ouvre ChatGPT / NotebookLM avec le prompt <b>🎯 QCM à cocher</b> (ou 🚇 QCM métro) sur les cours du jour. 20 min max. Mets ⭐ sur tes erreurs.</div><div class="row" style="margin-top:8px"><button class="btn sm" onclick="go('prompts')">💬 Prompts</button><button class="btn sm" onclick="go('exam')">🩺 Chrono par matière</button></div>`;
+ if(s.type==="series")return`<div class="small">Choisis une matière dans <b>🩺 Chronos examen</b> et lance « ⚡ Série de 15 QCM » : le chrono est réglé 15 % plus vite que le jour J. Fais 2 à 4 séries.</div><div class="row" style="margin-top:8px"><button class="btn sm pri" onclick="go('exam')">🩺 Ouvrir les chronos</button></div>`;
+ if(s.type==="blancM"||s.type==="blancA"){const b=s.type==="blancM"?"M":"A";return`<div class="small">${blocList(b)}<br>Prépare les QCM de chaque matière à l’avance (prompt ⏱️ Épreuve blanche). <b>Sans brouillon</b>, sans pause, téléphone loin. L’appli enchaîne les chronos toute seule.</div><div class="row" style="margin-top:8px"><button class="btn sm pri" onclick="startBloc('${b}')">▶️ Lancer le bloc blanc</button><button class="btn sm" onclick="go('prompts')">💬 Prompt</button></div>`}
+ if(s.type==="lunch")return`<div class="small">🍱 Mange ta box au calme au <b>Port de l’Arsenal</b> (à 2 min de la place de la Bastille, bancs au bord de l’eau). Pendant que tu manges : 5 QCM, pas Instagram 😉</div>`;
+ if(s.type==="work")return`<div class="small">💼 Reprographie Medisup (prépa médecine) à Bastille. Concentre-toi sur ta mission, pas de révision cachée. Trajet + pause = <b>QCM sur le téléphone</b>.</div>`;
+ if(s.type==="veille")return`<div class="small">Demain, <b>tout le partiel est le même jour</b>. Relis tes ⭐ 30 min max, prépare ta tenue, ta pièce d’identité, ta carte étudiante, ta gourde. Vérifie ton trajet pour 8h30. Écran off à 22h. Tu as fait le travail 💖</div>`;
+ if(s.type==="examday")return`<div class="small"><b>☀️ Convocation 8h30 · 9h00 → 11h35 (Amphis 1-4)</b><br>${blocList("M")}<br><br><b>🌤️ Convocation 13h30 · 14h00 → 15h55</b><br>${blocList("A")}<br><br>Chaque épreuve a son propre temps : quand le temps d’une matière est fini, on passe à la suivante. Pas de brouillon. Une question bloque ? Réponds au mieux et avance. Entre les deux blocs : mange, marche, ne relis RIEN de lourd. Tu vas gérer 💖</div>`;
+ if(s.type==="life")return`<div class="small">C’est prévu dans le plan : profite sans culpabiliser. Prépare le sac et la box pour demain.</div>`;
+ if(s.type==="star"){const st=ALL.filter(c=>S.star[c.id]);return st.length?st.slice(0,8).map(c=>itemHTML(c.id,{subj:1})).join(""):`<div class="small">Pas encore d’étoiles ⭐ : revois les cours où tu as eu le plus de faux dans tes séries.</div>`}
+ if(!s.sid)return`<div class="small">🎉 Plus rien à faire dans ce créneau : passe aux QCM chronométrés !</div>`;
+ const tot=s.ids.reduce((a,id)=>a+durOf(id),0);
+ return s.ids.map(id=>itemHTML(id,{rm:1,k,slot:s.key})).join("")+`<div class="small mut" style="margin-top:6px">⏳ ≈ ${Math.floor(tot/60)}h${String(tot%60).padStart(2,"0")} de travail · pause 10 min toutes les 50 min</div>
+ <div class="row" style="margin-top:8px"><button class="btn sm" onclick="addItem('${k}','${s.key}')">＋ Ajouter un cours</button><button class="btn sm" onclick="swapSubj('${k}','${s.key}')">🔀 Changer de matière</button><button class="btn sm" onclick="startTimer(${s.ids[0]&&tagOf(s.ids[0])==="vu"?25:50})">⏱️ Go</button></div>`}
+function workCard(k){const tue=dOf(k).getDay()===2;
+ return`<div class="card" style="border-left:8px solid #64748b"><h2>💼 Journée taf · Bastille</h2><div class="tl">
+ <div class="ev">☀️ 10h–12h : ${S.set.bnf?"🏛️ BnF (avec ton Pass), puis ligne 14 → Gare de Lyon → ligne 1 → Bastille":"🏠 maison (sans Pass, la BnF n’ouvre qu’à 17h pour toi)"}</div>
+ <div class="ev">🍱 12h15 : box au Port de l’Arsenal (2 min de Bastille)</div>
+ <div class="ev">💼 13h00–17h30 : reprographie Medisup</div>
+ <div class="ev">${tue?"🌙 18h–20h : 🏛️ BnF — entrée gratuite dès 17h avec un ticket au Hall Est (la Bpi est fermée le mardi).":"🌙 18h–21h : 💡 Bpi Lumière — ligne 1 → Gare de Lyon → ligne 14 → Cour Saint-Émilion (≈ 15 min). Après 20h, pas besoin de ticket."}</div>
+ <div class="ev">🏠 ~21h30 : retour maison</div></div><div class="small mut">Trajets à vérifier sur Citymapper.</div></div>`}
+V.today=()=>{const k=VIEW,isT=k===todayK(),m=modeOf(k),b=boost(),r=rhythm(),[l1,l2]=libFor(k),lib=LIBS[libSel(k)],plan=planOf(k),d=D(k),sk=streak();
+ let h=`<div class="row" style="justify-content:space-between"><button class="btn sm ghost" onclick="shiftDay(-1)">◀</button><div style="text-align:center"><div class="big" style="font-size:22px">${isT?"Aujourd’hui":"Aperçu"}</div><div class="mut">${nice(k)}</div></div><button class="btn sm ghost" onclick="shiftDay(1)">▶</button></div>`;
+ if(isT&&m!=="exam")h+=`<div class="boost">💜 ${b[0]}<div class="s">${b[1]}</div>${sk>=2?`<div class="s">🔥 ${sk} jours d’affilée à sortir travailler !</div>`:""}</div>`;
+ if(m==="exam")h+=`<div class="boost">🩺 C’est le jour J. Tu as préparé chaque épreuve avec son chrono. Respire, lis bien chaque consigne, avance question par question. 💖</div>`;
+ if(k>="2026-12-31"&&k<="2027-01-06")h+=`<div class="banner">🔥 Dernière ligne droite : maintenant, ce sont les QCM chronométrés et les épreuves blanches qui comptent. Plus de nouveaux détails.</div>`;
+ if(!["off","exam"].includes(m)){const dd=!!(S.defi[k]);h+=`<div class="card" style="border-left:8px solid #ec4899"><h2>🎲 Défi du jour</h2><div style="font-weight:800">${defiOf(k)}</div><button class="btn sm ${dd?"grn":"pri"}" style="margin-top:8px" onclick="S.defi['${k}']=!S.defi['${k}'];save();if(S.defi['${k}'])confetti();render()">${dd?"✅ Défi réussi !":"Je l’ai fait !"}</button></div>`}
+ if(m!=="exam")h+=`<div class="card"><h2>${MODES[m].e} Type de journée</h2><div>${Object.keys(MODES).map(x=>`<span class="chip ${x===m?"on":""}" onclick="setMode('${k}','${x}')">${MODES[x].e} ${MODES[x].l}</span>`).join("")}</div>
+ <h3>⚡ Niveau d’énergie</h3><div>${[["ambi","🚀 Ambitieuse"],["normal","✅ Normale"],["mini","🌧️ Minimum (fatiguée)"]].map(x=>`<span class="chip ${S.set.int===x[0]?"on":""}" onclick="setInt('${x[0]}')">${x[1]}</span>`).join("")}</div>
+ <div class="small mut" style="margin-top:6px">${S.set.int==="mini"?"Journée minimum : 3 cours = journée VALIDÉE ✓.":S.set.int==="ambi"?"Mode boost : +20 % de cours. Tu termines plus tôt 🚀":"Rythme normal, calculé pour finir les cours à temps."}</div></div>`;
+ if(m.startsWith("work"))h+=workCard(k);
+ else if(!["off","exam"].includes(m)){h+=`<div class="card" style="border-left:8px solid ${lib.c}"><h2>📍 Où aller</h2><div style="font-size:17px;font-weight:800">${lib.e} ${lib.n}</div><div class="small">${lib.adr}</div><div class="small">${lib.h}</div><div class="small mut">${lib.metro}</div><div class="small" style="margin-top:4px">${lib.from}</div>${lib.fetes?`<div class="small" style="color:#ef4444;margin-top:4px">🎄 ${lib.fetes}</div>`:""}
+ ${libSel(k)==="bpi"?`<div class="box tip small">🎟️ Ticket gratuit obligatoire avant 20h : app Bpi Lumière ou bornes à l’entrée. Pas de carte ni d’inscription.</div>`:""}
+ ${libSel(k)==="bnf"&&!S.set.bnf?`<div class="box vio small">🏛️ Pas encore de Pass ? Arrive à 10h avec ta <b>notification Crous + carte étudiante + pièce d’identité</b> et demande le Pass GRATUIT à l’accueil du Hall Est. Sinon : entrée gratuite à partir de 17h avec un ticket.</div>`:""}
+ <div style="margin-top:8px">${[l1,l2,"bnf","bpi","cite","home"].filter((x,i,a)=>x&&a.indexOf(x)===i).map(x=>`<span class="chip ${libSel(k)===x?"on":""}" onclick="setLib('${k}','${x}')">${LIBS[x].e} ${LIBS[x].n.split(" ")[0]}${x===l1?" ⭐ conseillé":x===l2?" (plan B)":""}</span>`).join("")}</div></div>`}
+ const wl=wakeLines(k);if(wl.length)h+=`<div class="card"><h2>🌅 Ton début de journée</h2><div class="tl">${wl.map(x=>`<div class="ev">${x}</div>`).join("")}</div></div>`;
+ h+=plan.map(s=>`<div class="slot"><div class="hd" style="background:${slotColor(s)};${s.sid&&SM[s.sid].dark?"color:#3b2300":""}"><div><div class="t">${s.l}${s.sid?" · "+SM[s.sid].e+" "+SM[s.sid].n:""}</div><div class="h">🕐 ${s.t}</div></div></div><div class="bd">${slotBody(k,s)}</div></div>`).join("");
+ if(!["off","exam"].includes(m))h+=`<div class="slot"><div class="hd" style="background:linear-gradient(135deg,#94a3b8,#64748b)"><div><div class="t">🏠 Retour maison</div><div class="h">🕐 ${m==="bu"?(LIBS[libSel(k)].open==="12h"?"21h00":"20h30"):m.startsWith("work")?"~21h30":"soir"}</div></div></div><div class="bd small">Dîner, douche, prépare le sac + la box de demain (2 min), écran off à 22h30, dodo vers 23h. 🌙</div></div>`;
+ if(m!=="exam")h+=`<div class="card"><h2>🆘 Quand ça bloque</h2><div class="row"><button class="btn org" onclick="sos('ennui')">🥱 Ce cours m’ennuie</button><button class="btn pri" onclick="sos('perdue')">🤯 Je suis perdue</button><button class="btn" onclick="sos('fatigue')">😴 Je suis épuisée</button><button class="btn" onclick="sos('tel')">📱 Je suis sur mon tel</button><button class="btn" onclick="sos('retard')">🐢 J’ai pris du retard</button><button class="btn" onclick="sos('detail')">🔍 Je me perds dans les détails</button><button class="btn" onclick="sos('lent')">🐌 Je suis trop lente aux QCM</button></div></div>`;
+ const last=RANGE.filter(x=>x<=todayK()).slice(-7);
+ if(m!=="exam")h+=`<div class="card"><h2>🚪 Je suis sortie travailler</h2><button class="btn ${d.out?"grn":"pri"}" style="width:100%;font-size:17px" onclick="toggleOut('${k}')">${d.out?"✅ Oui ! Journée active validée":"👉 Je suis sortie aujourd’hui"}</button><div class="dots" style="margin-top:10px">${last.map(x=>`<div class="dot ${S.days[x]&&S.days[x].out?"on":""}">${dOf(x).getDate()}</div>`).join("")}</div>
+ <div class="small mut" style="margin-top:6px">Tes 7 derniers jours. Série actuelle : <b>${sk} jour${sk>1?"s":""}</b> 🔥</div></div>`;
+ if(!NOCOURS.includes(m))h+=`<div class="card" style="border-left:8px solid ${r.ok?"#10b981":"#f97316"}"><h2>📊 Rythme</h2><div style="font-weight:700">${r.msg}</div>${r.per?`<div class="small mut" style="margin-top:4px">Rythme conseillé : environ <b>${r.per} cours</b> par journée de travail pour finir avant le ${nice(S.set.target)}.</div>`:""}<div class="row" style="margin-top:8px"><button class="btn sm" onclick="regen('${k}')">🔄 Recalculer ma journée</button></div></div>`;
+ return h};
+function shiftDay(n){const i=RANGE.indexOf(VIEW)+n;if(i>=0&&i<RANGE.length){VIEW=RANGE[i];render()}}
+function setMode(k,m){D(k).mode=m;save();render();toast(MODES[m].e+" "+MODES[m].l)}
+function setInt(x){S.set.int=x;save();render()}
+function setLib(k,x){D(k).lib=x;save();render()}
+function regen(k){const d=D(k);d.skip=[];genPlan(k);render();toast("🔄 Journée recalculée")}
+function rmItem(k,key,id){const d=D(k),s=d.plan.find(x=>x.key===key);s.ids=s.ids.filter(x=>x!==id);d.skip=(d.skip||[]).concat(id);save();render();toast("Retiré pour aujourd’hui — il reviendra plus tard")}
+function addItem(k,key){const d=D(k),s=d.plan.find(x=>x.key===key);const used=new Set();d.plan.forEach(p=>p.ids.forEach(i=>used.add(i)));const p=pending(s.sid,used,d.skip||[],s.type==="vu");if(!p.length){toast("Plus de cours à ajouter ici 🎉");return}s.ids.push(p[0]);save();render();toast("＋ Cours ajouté 💪")}
+function swapSubj(k,key){const d=D(k),s=d.plan.find(x=>x.key===key),list=s.type==="plaisir"?PL.concat(["ci"]):FEAR.concat(PL,["ci"]);const used=new Set();d.plan.forEach(p=>{if(p!==s)p.ids.forEach(i=>used.add(i))});let i=list.indexOf(s.sid);for(let j=1;j<=list.length;j++){const sid=list[(i+j)%list.length];if(pending(sid,used,d.skip||[]).length){s.sid=sid;s.ids=fill(sid,s.b*(MULT[S.set.int]||1)||60,used,d.skip||[]);save();render();toast("🔀 "+SM[sid].e+" "+SM[sid].n);return}}toast("Pas d’autre matière disponible")}
+function toggleOut(k){const d=D(k);d.out=!d.out;save();if(d.out){confetti();toast("🚪 Bravo, tu es sortie ! 💖")}render()}
+function sos(t){const T={
+ennui:["🥱 Ce cours t’ennuie","<b>Règle : tu as le droit (et le devoir) de changer.</b><ul><li>Dessus depuis 25 min ou plus : coche 📝, même incomplet.</li><li>Passe au créneau suivant avec 🔀.</li><li>Tu combleras les trous avec les QCM.</li></ul>Changer de cours, ce n’est pas abandonner : c’est la méthode."],
+perdue:["🤯 Tu es perdue","<b>Une seule chose à faire :</b><ol><li>Prends le PREMIER cours du créneau actuel.</li><li>Lance le minuteur 25 min.</li><li>Copie le prompt ⚡ Express et colle le cours du prof + la ronéo dans ChatGPT.</li></ol>Rien d’autre n’existe pendant 25 min."],
+fatigue:["😴 Tu es épuisée","<ul><li>Passe en <b>🌧️ Minimum</b> : 3 cours = journée validée.</li><li>Vraie pause : marche 15 min dehors, eau, collation.</li><li>Fais des cours <b>🔁 déjà vus</b> (25 min).</li><li>Ce soir : couchée avant 23h.</li></ul>"],
+tel:["📱 Tu es sur ton téléphone","Pas grave, ça arrive à tout le monde.<ul><li>Pose-le <b>face cachée dans ton sac</b>.</li><li>Lance tout de suite le minuteur 10 min.</li><li>Active le mode Concentration « Révisions ».</li></ul>"],
+retard:["🐢 Tu as pris du retard","Respire : c’est récupérable.<ul><li>Passe en <b>🚀 Ambitieuse</b> quelques jours.</li><li>Les cours 🔁 déjà vus : prompt 🔁 réactivation, 25 min max.</li><li>Priorise les 🔥 de chaque matière (P1 digestif, valeurs respi, immuno 9-14).</li><li>Une fiche + 10 QCM, puis on avance.</li></ul>"],
+detail:["🔍 Tu te perds dans les détails","<ul><li>1re lecture = comprendre la logique, PAS tout retenir.</li><li>Un détail te bloque plus de 2 min ? Mets ⭐ et avance.</li><li>Ce sont les QCM qui te diront quels détails comptent.</li></ul>"],
+lent:["🐌 Trop lente aux QCM","<ul><li>Lis d’abord la QUESTION, puis les propositions.</li><li>Une proposition te bloque plus de 15 s ? Décide et passe.</li><li>Fais des séries de 15 QCM chronométrées (🩺 Chronos examen) : la vitesse vient avec la répétition.</li><li>En respi, vise 35 s par QCM à l’entraînement.</li></ul>"]}[t];
+modal(`<h2>${T[0]}</h2><div style="font-size:15.5px;line-height:1.5">${T[1]}</div><div class="row" style="margin-top:10px">${t==="lent"?`<button class="btn pri" onclick="closeModal();go('exam')">🩺 Chronos examen</button>`:`<button class="btn pri" onclick="closeModal();startTimer(${t==="perdue"?25:10})">⏱️ Lancer le minuteur</button>`}${t==="fatigue"?`<button class="btn" onclick="closeModal();setInt('mini')">🌧️ Mode minimum</button>`:""}${t==="retard"?`<button class="btn" onclick="closeModal();setInt('ambi')">🚀 Mode ambitieuse</button>`:""}</div>`)}
+
+/* ---- MATIÈRES ---- */
+V.subj=()=>{if(CUR)return subjDetail(CUR);
+ return`<div class="card"><h2>📚 Tes 7 matières</h2><div class="small mut">Les cours portent les noms des PROFS (Cristolink). Sous chaque cours, 📄 te dit quelle ronéo envoyer à l’IA.</div></div>
+ <div class="subjgrid">${SUBJ.map(s=>{const st=subjStats(s.id);return`<div class="scard" style="background:${s.g};${s.dark?"color:#3b2300":""}" onclick="CUR='${s.id}';render();window.scrollTo(0,0)"><div class="em">${s.e}</div><div><div class="nm">${s.n}</div><div class="small" style="opacity:.95">${st.lu}/${st.n} lancés · ${st.ok} ✅${EXM[s.id]?" · ⏱️ "+EXM[s.id].min+" min":""}</div><div class="bar" ${s.dark?'style="background:rgba(0,0,0,.12)"':""}><i style="width:${pct(st.pts,st.n*5)}%;${s.dark?"background:#3b2300":""}"></i></div></div></div>`}).join("")}</div>
+ ${legend()}`};
+function legend(){return`<div class="card"><h2>🔑 Les 5 niveaux de chaque cours</h2><div class="small">Touche la pastille pour monter d’un niveau :</div>
+ <table style="margin-top:6px">${STL.map((x,i)=>`<tr><td style="font-size:20px;width:40px">${x}</td><td><b style="color:${i?STC[i]:"var(--mut)"}">${STN[i]}</b></td></tr>`).join("")}</table>
+ <div class="small mut" style="margin-top:6px">Après 🎯, un nouveau toucher remet à zéro. Touche l’étiquette 🔁/🆕 pour la changer. ☆ = cours flou à revoir.</div></div>`}
+function subjDetail(sid){const s=SM[sid],st=subjStats(sid),e=EXM[sid];
+ return`<button class="btn sm ghost" onclick="CUR=null;render()">◀ Toutes les matières</button>
+ <div class="scard" style="background:${s.g};margin-top:10px;cursor:default;min-height:auto;${s.dark?"color:#3b2300":""}"><div class="row"><span class="em">${s.e}</span><div><div class="nm" style="font-size:22px">${s.n}</div><div class="small">${st.lu}/${st.n} lancés · ${st.ok} connus · ${pct(st.pts,st.n*5)} % de la matière</div></div></div><div class="bar" ${s.dark?'style="background:rgba(0,0,0,.12)"':""}><i style="width:${pct(st.pts,st.n*5)}%;${s.dark?"background:#3b2300":""}"></i></div></div>
+ ${e?`<div class="card" style="border-left:8px solid ${s.c}"><h2>⏱️ L’épreuve du 7 janvier</h2><div class="small"><b>${e.ue}</b> · ${e.min} min · ${e.bloc==="M"?"bloc du matin":"bloc de l’après-midi"} · ≈ ${nqOf(e)} QCM → ${Math.round(secPer(e))} s par QCM</div><div class="row" style="margin-top:8px"><button class="btn sm pri" onclick="startSeries('${sid}')">⚡ Série 15 QCM (${fmt(seriesSec(e))})</button><button class="btn sm" onclick="startOne('${sid}')">🩺 Épreuve blanche (${e.min} min)</button></div></div>`:""}
+ <div class="box tip"><b>🎯 Annales :</b> ${s.ann}</div>
+ <div class="box att"><b>⚠️ Attention</b><ul>${s.att.map(x=>`<li>${x}</li>`).join("")}</ul></div>
+ <div class="box met"><b>🧭 Comment la travailler</b><ul>${s.meth.map(x=>`<li>${x}</li>`).join("")}</ul></div>
+ <div class="box lie"><b>🔗 Liens avec les autres matières</b><ul>${s.lie.map(x=>`<li>${x}</li>`).join("")}</ul></div>
+ <div class="card"><h2>📖 Les cours (organisation des profs)</h2>${s.cs.map(c=>c[0]==="#"?`<div class="sec">${c[1]}</div>`:itemHTML(sid+"|"+c[0])).join("")}</div>
+ <div class="row"><button class="btn pri" onclick="go('prompts')">💬 Prompts</button><button class="btn" onclick="go('exam')">🩺 Chronos examen</button></div>`}
+
+/* ---- PLANNING ---- */
+V.plan=()=>{const first=dOf(RANGE[0]),lead=(first.getDay()+6)%7,t=todayK();
+ let cells="";for(let i=0;i<lead;i++)cells+=`<div class="d empty"></div>`;
+ RANGE.forEach(k=>{const d=dOf(k),m=modeOf(k),dd=S.days[k]||{},n=dd.plan?dd.plan.reduce((a,s)=>a+s.ids.length,0):0;
+  cells+=`<div class="d ${k===t?"today":""} ${k===SEL?"sel":""}" onclick="SEL='${k}';render()"><div class="n">${d.getDate()}</div><div class="ic">${MODES[m].e}${sportOf(k)?"💪":""}${dd.out?"✅":""}</div>${n?`<div style="font-size:10px">${n} cours</div>`:""}</div>`});
+ const k=SEL,m=modeOf(k);
+ return`<div class="card"><h2>🗓️ Décembre → 7 janvier</h2><div class="small mut">Touche un jour pour le modifier. Le Coach se recalcule tout seul.</div>
+ <div class="cal" style="margin-top:10px">${["L","M","M","J","V","S","D"].map(x=>`<div class="dh">${x}</div>`).join("")}${cells}</div>
+ <div class="small mut" style="margin-top:8px">📚 BU · 💼 reprographie · 🖊️ correction · 🌗 demi · ⏳ court · ☕ léger · 🌅/🌇 épreuve blanche · 🎯 séries · 🎄 off · 🩺 partiels · 💪 salle · ✅ sortie</div></div>
+ <div class="card"><h2>✏️ ${nice(k)}</h2><h3>Type de journée</h3><div>${Object.keys(MODES).map(x=>`<span class="chip ${x===m?"on":""}" onclick="D('${k}').mode='${x}';save();render()">${MODES[x].e} ${MODES[x].l}</span>`).join("")}</div>
+ <h3>💪 Salle de sport (On Air)</h3><span class="chip ${sportOf(k)?"on":""}" onclick="D('${k}').sport=!sportOf('${k}');save();render()">${sportOf(k)?"💪 Oui, 8h00 avant la BU":"Non ce jour-là"}</span>
+ <h3>📍 Bibliothèque</h3><div>${["bnf","bpi","cite","home"].map(x=>`<span class="chip ${libSel(k)===x?"on":""}" onclick="D('${k}').lib='${x}';save();render()">${LIBS[x].e} ${LIBS[x].n.split(" ")[0]}${x===libFor(k)[0]?" ⭐":""}</span>`).join("")}</div>
+ <div class="row" style="margin-top:12px"><button class="btn pri" onclick="VIEW='${k}';go('today')">👀 Voir le programme de ce jour</button></div></div>
+ <div class="card"><h2>🧭 Le grand plan</h2><table>
+ <tr><th>Quand</th><th>Objectif</th></tr>
+ <tr><td>18 → 24 déc.</td><td>🔥 Semaine boost : sémio, digestif, respi le matin ; nutrition / immuno / imagerie l’après-midi.</td></tr>
+ <tr><td>Mer. 23 · Mar. 29</td><td>💼 Reprographie 13h–17h30 (Bastille) → matin cours, soir Bpi (mer.) ou BnF (mar.).</td></tr>
+ <tr><td>Dimanches</td><td>☕ Session douce + une série de 15 QCM chronométrée.</td></tr>
+ <tr><td>26 → 31 déc.</td><td>🏁 Finir TOUS les cours (objectif : ${nice(S.set.target)}), compétences info comprises.</td></tr>
+ <tr><td>2 → 3 janv.</td><td>🔁 Rattrapage + cours ⭐ + séries chronométrées par matière.</td></tr>
+ <tr><td>Lun. 4</td><td>🌅 Épreuve blanche bloc du matin (9h–11h35) + correction.</td></tr>
+ <tr><td>Mar. 5</td><td>🌇 Épreuve blanche bloc de l’après-midi (14h–15h55) + correction.</td></tr>
+ <tr><td>Mer. 6</td><td>🎯 Séries courtes + étoiles. Rien de nouveau. Couchée tôt.</td></tr>
+ <tr><td>Jeu. 7</td><td>🩺 TOUS les partiels : 8h30 et 13h30 — tu vas gérer 💖</td></tr></table></div>
+ <div class="card"><h2>💼 Medisup</h2><div class="small">Tes jours de reprographie (13h–17h30, Bastille) sont déjà marqués : <b>mer. 23</b> et <b>mar. 29 déc.</b> Si on te rajoute un jour, touche-le et choisis 💼 reprographie (ou 🖊️ correction 13h30–18h).</div></div>`};
+
+/* ---- FOCUS ---- */
+let TM={total:50*60,end:0,left:50*60,run:false};
+function startTimer(min){TM.total=min*60;TM.left=min*60;TM.end=Date.now()+TM.left*1000;TM.run=true;go("focus");toast("⏱️ "+min+" min — c’est parti !")}
+function tToggle(){if(TM.run){TM.left=Math.max(0,Math.round((TM.end-Date.now())/1000));TM.run=false}else{TM.end=Date.now()+TM.left*1000;TM.run=true}render()}
+function tSet(min){TM.total=min*60;TM.left=min*60;TM.run=false;render()}
+function beep(){try{const a=new(window.AudioContext||window.webkitAudioContext)();[0,.3,.6].forEach(t=>{const o=a.createOscillator(),g=a.createGain();o.frequency.value=880;o.connect(g);g.connect(a.destination);g.gain.value=.15;o.start(a.currentTime+t);o.stop(a.currentTime+t+.2)})}catch(e){}try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(e){}}
+function tick(){if(TM.run){TM.left=Math.max(0,Math.round((TM.end-Date.now())/1000));if(TM.left===0){TM.run=false;S.min+=Math.round(TM.total/60);save();beep();confetti();toast(TM.total>=20*60?"🎉 Bloc terminé ! Pause 10 min, lève-toi, bois de l’eau.":"⏰ C’est l’heure de reprendre !");if(TAB==="focus")render()}}
+ const n=document.getElementById("tnum"),c=document.getElementById("tcirc");if(n){n.textContent=String(Math.floor(TM.left/60)).padStart(2,"0")+":"+String(TM.left%60).padStart(2,"0")}if(c){c.style.strokeDashoffset=565.5*(1-TM.left/TM.total)}
+ if(EX.active&&EX.run){EX.left=Math.max(0,(EX.end-Date.now())/1000);if(EX.left<=0){EX.left=0;exEndSeg();return}}
+ if(EX.active)exUpd()}
+setInterval(tick,500);
+V.focus=()=>`<div class="card" style="text-align:center"><h2>⏱️ Minuteur focus</h2>
+ <div>${[[50,"🆕 Cours nouveau"],[25,"🔁 Déjà vu"],[20,"🎯 QCM"],[10,"☕ Pause"],[5,"🧘 Mini-pause"]].map(x=>`<span class="chip ${TM.total===x[0]*60?"on":""}" onclick="tSet(${x[0]})">${x[0]} min · ${x[1]}</span>`).join("")}</div>
+ <div class="timer"><svg width="220" height="220"><defs><linearGradient id="gr" x1="0" x2="1"><stop offset="0" stop-color="#ec4899"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient></defs><circle cx="110" cy="110" r="90" stroke="#f3e8ff" stroke-opacity=".35" stroke-width="16" fill="none"/><circle id="tcirc" cx="110" cy="110" r="90" stroke="url(#gr)" stroke-width="16" fill="none" stroke-linecap="round" stroke-dasharray="565.5" style="stroke-dashoffset:${565.5*(1-TM.left/TM.total)};transition:stroke-dashoffset .5s"/></svg><div class="tnum" id="tnum">--:--</div></div>
+ <div class="row" style="justify-content:center"><button class="btn ${TM.run?"org":"pri"}" style="min-width:140px" onclick="tToggle()">${TM.run?"⏸️ Pause":"▶️ Démarrer"}</button><button class="btn" onclick="tSet(TM.total/60)">↺ Reset</button></div>
+ <div class="small mut" style="margin-top:8px">Déjà ${S.min} min de focus au total 💪 · garde l’appli ouverte pour entendre la fin</div></div>
+ <div class="card"><h2>🅿️ Parking à pensées</h2><div class="small mut">Une idée te vient ? Écris-la ici en 5 secondes et reviens au cours.</div>
+ <div class="row" style="margin-top:8px;flex-wrap:nowrap"><input id="pk" placeholder="Ex : répondre à Lina, acheter du pain…" onkeydown="if(event.key==='Enter')addPark()"><button class="btn pri" onclick="addPark()">＋</button></div>
+ ${S.park.map((p,i)=>`<div class="todo"><span class="tx" style="flex:1">💭 ${p}</span><button class="x" onclick="S.park.splice(${i},1);save();render()">✕</button></div>`).join("")}</div>
+ <div class="box vio"><b>🔁 Le cycle parfait</b><ul><li>50 min de cours nouveau (ou 2×25 min de déjà vus)</li><li>10 min de pause DEBOUT (pas de réseaux)</li><li>Toutes les 3 sessions : pause de 30 min</li><li>Fin de cours : 3 mots-clés dans le carnet en 1 min, c’est tout</li></ul></div>`;
+function addPark(){const v=document.getElementById("pk").value.trim();if(!v)return;S.park.unshift(v);save();render();toast("🅿️ Garée ! Retour au cours 💪")}
+
+/* ---- CHRONOS EXAMEN ---- */
+function nqOf(e){return S.nq[e.sid]||e.def}
+function secPer(e){return e.min*60/nqOf(e)}
+function seriesSec(e){return Math.round(15*secPer(e)*.85)}
+function setNq(sid,v){const n=parseInt(v);if(n>0&&n<200){S.nq[sid]=n;save();render();toast("✅ "+n+" QCM pour "+SM[sid].n)}}
+let EX={active:false};
+function exSeg(e,n,sec,tag){return{sid:e.sid,n,sec,label:SM[e.sid].e+" "+e.ue+(tag?" · "+tag:"")}}
+function startExam(list,label){EX={active:true,label,seg:list,i:0,done:0,run:true,end:Date.now()+list[0].sec*1000,left:list[0].sec};go("exam");toast("🩺 C’est parti : "+list[0].label)}
+function startOne(sid){const e=EXM[sid];startExam([exSeg(e,nqOf(e),e.min*60,"épreuve blanche")],"Épreuve blanche — "+SM[sid].n)}
+function startSeries(sid){const e=EXM[sid];startExam([exSeg(e,15,seriesSec(e),"série 15 QCM")],"Série chronométrée — "+SM[sid].n)}
+function startBloc(b){startExam(EXAMS.filter(e=>e.bloc===b).map(e=>exSeg(e,nqOf(e),e.min*60,"")),b==="M"?"🌅 Bloc du matin blanc (2h25)":"🌇 Bloc de l’après-midi blanc (1h45)")}
+function exNext(){if(!EX.active)return;const s=EX.seg[EX.i];if(EX.done<s.n)EX.done++;if(EX.done===s.n)toast("🎉 Tous les QCM faits ! Relis tes doutes ou touche ⏭️");exUpd()}
+function exMinus(){if(EX.done>0)EX.done--;exUpd()}
+function exPause(){if(EX.run){EX.left=Math.max(0,(EX.end-Date.now())/1000);EX.run=false}else{EX.end=Date.now()+EX.left*1000;EX.run=true}render()}
+function exFinish(){if(EX.run)EX.left=Math.max(0,(EX.end-Date.now())/1000);exEndSeg()}
+function exEndSeg(){if(!EX.active)return;const s=EX.seg[EX.i];S.res.unshift({sid:s.sid,n:EX.done,of:s.n,used:Math.round(s.sec-EX.left),sec:s.sec,d:todayK()});S.res=S.res.slice(0,40);beep();EX.i++;EX.done=0;
+ if(EX.i<EX.seg.length){const nx=EX.seg[EX.i];EX.left=nx.sec;EX.end=Date.now()+nx.sec*1000;EX.run=true;toast("➡️ Épreuve suivante : "+nx.label)}
+ else{if(EX.seg.length>1)S.blanc++;EX.active=false;confetti();toast("🏁 Terminé ! Corrige et mets ⭐ sur tes erreurs")}
+ save();if(TAB==="exam")render()}
+function exStop(){if(confirm("Arrêter l’épreuve blanche ?")){EX.active=false;render()}}
+function exUpd(){if(!EX.active)return;const s=EX.seg[EX.i];const T=document.getElementById("exT");if(!T)return;
+ T.textContent=fmt(EX.left);document.getElementById("exQ").textContent="QCM faits : "+EX.done+" / "+s.n;
+ const el=s.sec-EX.left,per=s.sec/s.n,exp=Math.min(s.n,el/per),diff=EX.done-exp;
+ let msg;if(el<5)msg="Lis la 1re question 💪";else if(diff>=1)msg="✅ En avance de "+Math.floor(diff)+" QCM — garde ce rythme";else if(diff<=-1.5)msg="⚠️ En retard de "+Math.round(-diff)+" QCM — décide plus vite, passe ce qui bloque";else msg="👍 Dans le rythme";
+ document.getElementById("exP").innerHTML=msg+`<div class="small" style="font-weight:600;margin-top:2px">Tu devrais être au QCM n° ${Math.min(s.n,Math.floor(exp)+1)} · ${Math.round(per)} s par QCM</div>`;
+ const b=document.getElementById("exB");if(b)b.style.width=pct(el,s.sec)+"%"}
+function runnerHTML(){const s=EX.seg[EX.i],sm=SM[s.sid];
+ return`<div class="run" style="background:${sm.g};${sm.dark?"color:#3b2300":""}">
+ <div style="font-weight:800">${EX.label}</div><div class="small" style="opacity:.95">${EX.seg.length>1?"Épreuve "+(EX.i+1)+" / "+EX.seg.length+" · ":""}${s.label}</div>
+ <div class="clock" id="exT">${fmt(EX.left)}</div>
+ <div class="bar" style="background:rgba(0,0,0,.15)"><i id="exB" style="width:0%;${sm.dark?"background:#3b2300":""}"></i></div>
+ <div class="qn" id="exQ" style="margin-top:8px">QCM faits : ${EX.done} / ${s.n}</div>
+ <div class="pace" id="exP">…</div>
+ <button class="qbtn" onclick="exNext()">✓ QCM fait</button>
+ <div class="row" style="margin-top:10px;justify-content:center"><button class="btn sm" onclick="exMinus()">−1</button><button class="btn sm" onclick="exPause()">${EX.run?"⏸️ Pause":"▶️ Reprendre"}</button><button class="btn sm" onclick="exFinish()">⏭️ J’ai fini cette épreuve</button><button class="btn sm" onclick="exStop()">✕ Arrêter</button></div>
+ <div class="small" style="margin-top:8px;opacity:.95">Pas de brouillon, comme le jour J. Touche « ✓ » à chaque QCM répondu.</div></div>`}
+V.exam=()=>{let h=EX.active?runnerHTML():"";
+ h+=`<div class="card"><h2>🩺 Jeudi 7 janvier 2027 — tout le même jour</h2><table><tr><th>Bloc</th><th>Épreuves (chacune avec son propre temps)</th></tr>
+ <tr><td><b>☀️ 8h30</b><br>9h00 → 11h35<br>2h25</td><td>${blocList("M")}</td></tr>
+ <tr><td><b>🌤️ 13h30</b><br>14h00 → 15h55<br>1h45</td><td>${blocList("A")}</td></tr></table>
+ <div class="small mut" style="margin-top:6px">Amphis 1, 2, 3, 4 · pas de brouillon · pas de matériel autorisé.</div></div>
+ <div class="box vio"><b>🧮 Comment j’ai prévu le nombre de QCM</b><ul><li>Mi-parcours : <b>105 QCM en 80 min</b> → environ <b>46 s par QCM</b> (rythme le plus rapide).</li><li>Janvier : l’immuno annonce <b>30 QCM en 30 min</b> → <b>1 QCM par minute</b> (rythme le plus lent).</li><li>Pour chaque épreuve : minimum = 1 QCM/min, maximum = rythme de la mi-parcours. Ma prévision = le milieu.</li><li>Respi : le guide de l’UE annonce 45 QCM → je garde 45 (le pire cas).</li><li>Si tu apprends le vrai nombre (annales, profs), change-le dans la case : tous les chronos s’adaptent.</li></ul></div>
+ <div class="card"><h2>🏁 Épreuves blanches complètes</h2><div class="small mut">L’appli enchaîne les matières dans l’ordre du vrai jour, avec une alarme à chaque changement.</div>
+ <div class="row" style="margin-top:8px"><button class="btn pri" onclick="startBloc('M')">🌅 Bloc du matin (2h25)</button><button class="btn" style="background:linear-gradient(135deg,#3b82f6,#8b5cf6);color:#fff" onclick="startBloc('A')">🌇 Bloc de l’après-midi (1h45)</button></div>
+ <div class="small mut" style="margin-top:6px">Prévus le lundi 4 (matin) et le mardi 5 (après-midi). Prépare les QCM avant avec le prompt ⏱️.</div></div>`;
+ h+=EXAMS.map(e=>{const s=SM[e.sid],n=nqOf(e),sp=secPer(e),tr=sp*.85;return`<div class="slot"><div class="hd" style="background:${s.g};${s.dark?"color:#3b2300":""}"><div><div class="t">${s.e} ${e.ue}</div><div class="h">⏱️ ${e.min} min · ${e.bloc==="M"?"☀️ matin":"🌤️ après-midi"} · ${e.prof}</div></div></div><div class="bd">
+ <div class="row" style="justify-content:space-between"><span>📊 Mi-parcours : <b>${e.mid?e.mid+" QCM":"—"}</b> · Prévision janvier : <b>${e.lo===e.hi?e.lo:e.lo+" à "+e.hi}</b></span></div>
+ ${e.note?`<div class="small mut">${e.note}</div>`:""}
+ <div class="row" style="margin-top:8px"><span class="small">Nombre de QCM utilisé :</span><input class="numin" type="number" inputmode="numeric" value="${n}" onchange="setNq('${e.sid}',this.value)"></div>
+ <div class="kpi" style="margin-top:8px"><div style="background:linear-gradient(135deg,#64748b,#334155)"><div class="big" style="font-size:24px">${Math.round(sp)} s</div>par QCM le jour J</div><div style="background:linear-gradient(135deg,#10b981,#059669)"><div class="big" style="font-size:24px">${Math.round(tr)} s</div>à viser à l’entraînement</div></div>
+ <div class="row" style="margin-top:10px"><button class="btn sm pri" onclick="startSeries('${e.sid}')">⚡ Série 15 QCM · ${fmt(seriesSec(e))}</button><button class="btn sm" onclick="startOne('${e.sid}')">🩺 Épreuve blanche · ${n} QCM · ${e.min} min</button></div></div></div>`}).join("");
+ const R=S.res.slice(0,12);
+ h+=`<div class="card"><h2>📜 Mes derniers chronos</h2>${R.length?`<table><tr><th>Matière</th><th>QCM</th><th>Temps</th><th>Rythme</th></tr>${R.map(r=>{const ok=r.n>=r.of;return`<tr><td>${SM[r.sid]?SM[r.sid].e:""} ${nice(r.d).split(" ").slice(1).join(" ")}</td><td><b>${r.n}/${r.of}</b></td><td>${fmt(r.used)} / ${fmt(r.sec)}</td><td>${ok?"✅":r.n>=r.of*.85?"🟡":"⚠️"}${r.n?" "+Math.round(r.used/r.n)+" s":""}</td></tr>`}).join("")}</table>`:`<div class="small mut">Pas encore de chrono. Lance une série de 15 QCM !</div>`}</div>
+ <div class="box tip"><b>💡 Conseils de gestion du temps</b><ul><li>Lis la <b>question</b> avant les propositions.</li><li>Un QCM bloque plus de 2× ton temps moyen ? Réponds au mieux et passe.</li><li>Pas de brouillon : entraîne-toi aux calculs de tête (trou osmolaire, gaz du sang, IMC).</li><li>QRU (immuno) : une seule bonne réponse, ne coche pas deux cases.</li><li>Chaque épreuve a son temps à elle : tu ne peux pas « gagner » du temps sur la suivante.</li><li>Fais au moins <b>2 séries chronométrées par matière</b> avant le 4 janvier.</li></ul></div>`;
+ return h};
+
+/* ---- ANNALES ---- */
+V.qcm=()=>`<div class="card"><h2>✍️ Annales & séries</h2><div class="small">Après chaque cours → 10 QCM (ChatGPT). Quand une matière est finie → NotebookLM + annales + séries chronométrées (🩺). Les 4 et 5 janvier → épreuves blanches.</div><button class="btn pri" style="margin-top:8px" onclick="go('exam')">🩺 Ouvrir les chronos par matière</button></div>
+ ${SUBJ.map(s=>{const a=S.ann[s.id]||0,q=S.qcm[s.id]||0;return`<div class="slot"><div class="hd" style="background:${s.g};${s.dark?"color:#3b2300":""}"><div><div class="t">${s.e} ${s.n}</div><div class="h">${s.ann}</div></div></div><div class="bd">
+ <div class="row" style="justify-content:space-between"><span>📄 Annales faites : <b>${a}</b></span><span><button class="btn sm" onclick="inc('ann','${s.id}',-1)">−</button> <button class="btn sm pri" onclick="inc('ann','${s.id}',1)">＋</button></span></div>
+ <div class="row" style="justify-content:space-between;margin-top:6px"><span>✍️ Séries de QCM : <b>${q}</b></span><span><button class="btn sm" onclick="inc('qcm','${s.id}',-1)">−</button> <button class="btn sm pri" onclick="inc('qcm','${s.id}',1)">＋</button></span></div></div></div>`}).join("")}
+ <div class="box tip"><b>🧠 Ne t’éparpille pas</b><ul><li><b>ChatGPT</b> = fiche + QCM à cocher après chaque cours.</li><li><b>NotebookLM</b> = QCM sur une matière ENTIÈRE quand elle est finie.</li><li>Les <b>annales</b> passent avant tout à partir du 2 janvier.</li><li>Une erreur = ⭐ sur le cours.</li></ul></div>`;
+function inc(w,sid,n){S[w][sid]=Math.max(0,(S[w][sid]||0)+n);save();render();if(n>0)toast("💪 +1 !")}
+
+/* ---- PROMPTS ---- */
+const BASE=`Je suis en DFGSM2 (2e année de médecine, UPEC). Partiels le jeudi 7 janvier (toutes les matières le même jour, sans brouillon) : je suis PRESSÉE. Je lis sur iPad en MODE SOMBRE.
+
+RÈGLES :
+• Suis le PLAN DU PROF (son cours / ses diapos). La ronéo sert seulement à COMPLÉTER.
+• Visuel : bandes de titre colorées, encadrés arrondis, tableaux, schémas en parcours fléchés (A → B → C), illustrations utiles uniquement.
+• Contraste : texte foncé sur fond clair, texte clair sur fond foncé. JAMAIS de blanc sur pastel.
+• Style télégraphique. Chaque information n’apparaît QU’UNE SEULE FOIS.
+• Garde TOUT ce qui est tombable : chiffres, valeurs normales, seuils, classifications, signes, mécanismes, noms de scores.
+• ⚠️ PROF = dans le cours du prof mais pas dans la ronéo. ❗ ERREUR RONÉO = contradiction (donne la bonne version). 🎯 ANNALES = classique de QCM.
+• 📎 complément = ce que tu ajoutes toi-même.`;
+const QCMR=`
+À LA FIN : 10 QCM type partiel (dont 3 QRU), à COCHER si l’interface le permet (cases + bouton « Afficher la correction »). Sinon : propositions A→E, puis la correction juste après chaque question avec l’explication de CHAQUE proposition.`;
+const PROMPTS=[
+["⚡","EXPRESS PARTIELS — court mais complet (mon prompt principal)","#ec4899",`Je suis en DFGSM2 (2e année de médecine, UPEC). Partiels le jeudi 7 janvier : j’ai très peu de temps. Je lis sur iPad en mode sombre.
+Je t’envoie le cours du PROF + la ronéo d’un même chapitre.
+
+OBJECTIF : une fiche que je lis en 10–15 min SANS perdre une seule info tombable.
+• Suis le PLAN DU PROF. La ronéo sert seulement à compléter.
+• Ce n’est PAS un résumé qui saute des choses. Ce ne sont PAS des phrases : style télégraphique, flèches, tableaux, listes.
+• Chaque info apparaît UNE SEULE FOIS : zéro redite, zéro intro, zéro conclusion.
+• Garde TOUT le tombable : chiffres, valeurs normales, seuils, classifications, signes, mécanismes, scores, noms propres.
+• Mécanisme = schéma en parcours fléché (A → B → C). Illustration seulement si elle aide vraiment.
+• ⚠️ PROF = dans le cours du prof mais pas dans la ronéo. ❗ ERREUR RONÉO = contradiction (donne la bonne version). 🎯 = classique d’annales.
+• Couleurs lisibles en mode sombre : jamais de blanc sur pastel.
+• UNE seule réponse. 2 parties max si le cours est énorme, sans rien répéter.
+• Si j’écris « déjà vu » : fiche de réactivation de 5–8 min (l’essentiel + les pièges), puis directement les QCM.
+
+À LA FIN : 10 QCM type partiel (dont 3 QRU), à cocher, avec un bouton « Afficher la correction » après chaque question. Correction : chaque proposition expliquée en 1 ligne.`],
+["⏱️","Épreuve blanche chronométrée (format du 7 janvier)","#0ea5e9",`DFGSM2, UPEC. Je prépare une ÉPREUVE BLANCHE pour la matière : [MATIÈRE].
+Le jour J : [DURÉE] min pour environ [NOMBRE] QCM, sans brouillon.
+À partir de tous les cours que je t’envoie, crée exactement [NOMBRE] QCM type partiel, couvrant TOUS les chapitres de façon équilibrée (mélange QCM et QRU, difficulté réaliste, pas de questions évidentes).
+Affiche d’abord TOUTES les questions numérotées, SANS correction (je les fais avec mon chrono).
+Quand j’écris « correction » : donne la correction de chaque question (chaque proposition en 1 ligne), puis la liste des chapitres à retravailler.`],
+["🔁","Cours DÉJÀ VU (réactivation 25 min)","#3b82f6",BASE+`
+
+TÂCHE : j’ai déjà étudié ce cours en octobre mais j’ai oublié des choses. Fais une fiche de RÉACTIVATION courte (lecture 8–10 min) : l’essentiel en tableaux + tout ce qui est tombable + les pièges. Puis directement les QCM.`+QCMR],
+["🎯","QCM à cocher seulement","#a855f7",BASE+`
+
+TÂCHE : à partir des cours envoyés, crée 15 QCM type partiel (dont 5 QRU), de difficulté croissante, à cocher sur iPad avec un bouton « Afficher la correction » après chaque question. Correction : chaque proposition expliquée en 1 ligne. Si tu vois une erreur dans la ronéo, signale-la.`],
+["🚇","QCM métro (5 min, sur téléphone)","#06b6d4",`DFGSM2, je suis dans le métro avec 5–10 min. Sur le cours suivant, pose-moi 8 questions TRÈS courtes (QRU ou vrai/faux), une par une : tu attends ma réponse, tu corriges en 1 ligne, puis question suivante. À la fin : mon score et les 2 notions à revoir.`],
+["📄","Correction d’annales","#f97316",BASE+`
+
+TÂCHE : voici un sujet d’annales. Pour chaque question : la bonne réponse, pourquoi chaque proposition est vraie/fausse, et le cours exact où c’est. À la fin : la liste des notions à retravailler en priorité.`],
+["✏️","Schémas (digestif, histo, anatomie)","#10b981",BASE+`
+
+TÂCHE : ce chapitre est évalué sur les SCHÉMAS. Liste chaque schéma à connaître, décris-le légende par légende, puis fais un « quiz légende » : je dois retrouver les structures numérotées, correction juste après.`],
+["🧠","Sémio en tableaux comparatifs","#ef4444",BASE+`
+
+TÂCHE : sémiologie. Organise TOUT en tableaux : signe → définition → mécanisme → orientation diagnostique → piège. Puis un tableau « ne pas confondre » (ex : pyramidal vs cérébelleux, mécanique vs inflammatoire, bilirubine libre vs conjuguée).`+QCMR],
+["🩻","Imagerie : techniques comparées","#8b5cf6",BASE+`
+
+TÂCHE : imagerie. Pour chaque technique : principe physique, rayonnement ionisant ou non, contraste, indications, contre-indications, avantages/limites. Termine par un grand tableau comparatif Écho / RX / TDM / IRM / Scintigraphie / TEP / Radiothérapie.`+QCMR],
+["📚","NotebookLM : QCM matière entière","#f59e0b",`Tu as accès à tous mes cours de cette matière (DFGSM2, UPEC). Crée 30 QCM type partiel couvrant TOUS les chapitres de façon équilibrée (indique le chapitre de chaque question), dont 10 QRU. Utilise uniquement mes sources. Donne la correction détaillée après chaque question, avec la source. Termine par les 5 chapitres où je dois le plus retravailler.`]];
+V.prompts=()=>`<div class="card"><h2>💬 Tes prompts</h2><div class="small mut">Touche « Copier », ouvre ChatGPT, colle, puis glisse tes PDF (cours du prof + ronéo). Le ⚡ Express est fait pour toi : court à lire, mais rien ne manque.</div></div>
+ ${PROMPTS.map((p,i)=>`<details ${i===0?"open":""}><summary style="border-left:8px solid ${p[2]}">${p[0]} ${p[1]}</summary><div class="in"><div class="prompt">${p[3].replace(/</g,"&lt;")}</div><button class="btn pri" style="width:100%;margin-top:8px" onclick="copyTxt(PROMPTS[${i}][3])">📋 Copier ce prompt</button></div></details>`).join("")}
+ <div class="box tip"><b>💡 Pour le prompt ⏱️</b> : remplace [MATIÈRE], [DURÉE] et [NOMBRE] par les chiffres de l’onglet 🩺 Chronos examen, puis lance le chrono de la matière.</div>
+ <div class="box vio"><b>🔁 Le circuit d’un cours</b><ol><li>⚡ Fiche ChatGPT → coche 📝</li><li>QCM de fin de fiche → coche ✍️</li><li>Le lendemain : 🎯 QCM refaits → coche 🔁</li><li>Tu as tout bon → coche ✅</li><li>Annales / série chronométrée → coche 🎯</li></ol></div>`;
+
+/* ---- BIBLIOS ---- */
+function weekRows(from){const out=[];RANGE.forEach(k=>{if(k>=from&&out.length<7)out.push(k)});return out}
+V.libs=()=>{const t=todayK(),wk=weekRows(t);
+ return`<div class="card"><h2>📍 Où travailler pendant les vacances</h2><div class="small">Tu habites dans le 19e et tu es à l’UPEC (BU fermée). Voici les lieux ouverts à tout le monde. Taf à Bastille les mer. 23 et mar. 29.</div>
+ <div class="row" style="margin-top:10px"><span class="chip ${S.set.bnf?"on":""}" onclick="S.set.bnf=!S.set.bnf;save();render()">${S.set.bnf?"✅ J’ai mon Pass BnF":"☐ J’ai mon Pass BnF"}</span></div></div>
+ <div class="card"><h2>🗓️ Mes 7 prochains jours</h2><table><tr><th>Jour</th><th>⭐ Où aller</th><th>Plan B</th></tr>${wk.map(k=>{const m=modeOf(k),[a,b]=libFor(k);let main=LIBS[a].e+" "+LIBS[a].n;if(m.startsWith("work"))main="💼 "+(S.set.bnf?"BnF":"maison")+" le matin → taf Bastille → "+(dOf(k).getDay()===2?"BnF (dès 17h)":"Bpi")+" le soir";if(m==="off")main="🎄 Repos";if(m==="exam")main="🩺 Partiels (Amphis 1-4)";if(m==="blancM"||m==="blancA")main="🏠 Épreuve blanche au calme";return`<tr><td><b>${nice(k)}</b></td><td>${main}</td><td>${b&&!m.startsWith("work")&&m!=="exam"?LIBS[b].e+" "+LIBS[b].n:"—"}</td></tr>`}).join("")}</table></div>
+ <div class="box vio"><b>🏛️ La BnF : 2 façons d’entrer</b>
+ <ol><li><b>Gratuit le soir, sans rien demander</b> : dès 17h (sauf le lundi), ticket à retirer à l’accueil du Hall Est.</li>
+ <li><b>Le Pass gratuit (boursière)</b> pour entrer dès 10h : le plus simple, c’est <b>sur place</b>, à l’accueil du Hall Est, avec :<ul><li>ta <b>notification d’admission définitive Crous</b> (Paris, Créteil ou Versailles)</li><li>ta <b>carte étudiante UPEC</b></li><li>une <b>pièce d’identité</b></li></ul></li>
+ <li><b>En ligne aussi, à n’importe quelle heure</b> : sur bnf.fr → Pass lecture/culture → « Tarif réduit » → « Réduit : Programme partenaire ». Le panier affiche 15 € mais tu ne payes rien à la fin.</li></ol>
+ Ensuite, coche ✅ « J’ai mon Pass BnF » ici et je t’y envoie dès 10h.</div>
+ ${["bpi","bnf","cite","home"].map(id=>{const l=LIBS[id];return`<details ${id==="bpi"?"open":""}><summary style="border-left:8px solid ${l.c}">${l.e} ${l.n}</summary><div class="in">
+ <p>📌 <b>Adresse</b> : ${l.adr}</p><p>🚇 <b>Accès</b> : ${l.metro}</p><p>🧭 <b>Trajet</b> : ${l.from}</p><p>🕐 <b>Horaires</b> : ${l.h}</p>${l.fetes?`<p>🎄 <b>Fêtes</b> : ${l.fetes}</p>`:""}
+ <ul>${l.tips.map(x=>`<li>${x}</li>`).join("")}</ul></div></details>`}).join("")}
+ <details><summary style="border-left:8px solid #64748b">💼 Jours de taf à Bastille</summary><div class="in"><ul>
+ <li>🍱 Déjeuner : ta box au <b>Port de l’Arsenal</b> (bord de l’eau, à 2 min de la place de la Bastille).</li>
+ <li>🌙 Après 17h30 (mercredi) : <b>Bpi Lumière</b> — ligne 1 jusqu’à Gare de Lyon, puis ligne 14 jusqu’à Cour Saint-Émilion (≈ 15 min). Après 20h, pas de ticket.</li>
+ <li>🌙 Après 17h30 (mardi, Bpi fermée) : <b>BnF</b> — ligne 1 → Gare de Lyon → ligne 14 → Bibliothèque F.-Mitterrand. Entrée gratuite dès 17h.</li>
+ <li>📱 Trajets = QCM métro (prompt 🚇).</li></ul></div></details>
+ <div class="box att"><b>❌ À éviter pendant les fêtes</b><ul><li>Bibliothèque Sainte-Barbe : fermée du 22 déc. au 4 janv.</li><li>Bibliothèques de la Ville de Paris : horaires très réduits à Noël.</li><li>Les BU d’autres facs : souvent réservées à leurs étudiants.</li></ul></div>
+ <div class="small mut">ℹ️ Trajets à vérifier sur Citymapper. Horaires des fêtes à revérifier la veille (bnf.fr, app Bpi Lumière).</div>`};
+
+/* ---- BADGES ---- */
+V.badges=()=>{const lu=ALL.filter(c=>stOf(c.id)>=1).length,qc=ALL.filter(c=>stOf(c.id)>=2).length,ok=ALL.filter(c=>stOf(c.id)>=4).length,an=ALL.filter(c=>stOf(c.id)>=5).length,annT=Object.values(S.ann).reduce((a,b)=>a+b,0),sk=streak(),sp=RANGE.filter(k=>S.days[k]&&S.days[k].sportDone).length,df=Object.values(S.defi).filter(Boolean).length,full=SUBJ.some(s=>IDS(s.id).every(id=>stOf(id)>=1)),chr=S.res.length,chrOk=S.res.filter(r=>r.n>=r.of).length;
+ const B=[["🌱","1er cours lancé",lu>=1],["📝","10 fiches créées",lu>=10],["🔥","25 fiches",lu>=25],["💯","50 fiches",lu>=50],["👑","Tous les cours lancés",lu===ALL.length],["✍️","20 cours avec QCM",qc>=20],["✅","10 cours connus",ok>=10],["🧠","30 cours connus",ok>=30],["🎯","1re annale",annT>=1||an>=1],["🏆","Une matière entière lancée",full],["⏱️","1er chrono examen",chr>=1],["⚡","5 chronos dans les temps",chrOk>=5],["🌅","1 bloc blanc complet",S.blanc>=1],["🏁","2 blocs blancs",S.blanc>=2],["🚪","3 jours d’affilée dehors",sk>=3],["🌈","7 jours d’affilée",sk>=7],["🕐","10h de focus",S.min>=600],["💪","3 séances de sport",sp>=3],["🎲","5 défis réussis",df>=5],["🅿️","Parking utilisé",S.park.length>=1]];
+ const got=B.filter(b=>b[2]).length;
+ return`<div class="card"><h2>🏅 Tes badges</h2><div class="big">${got}/${B.length}</div><div class="pbar" style="margin-top:6px"><i style="width:${pct(got,B.length)}%;background:linear-gradient(90deg,#ec4899,#8b5cf6)"></i></div><div class="small mut" style="margin-top:6px">Chaque pastille cochée et chaque chrono te rapprochent du prochain badge 💜</div></div>
+ <div class="badges">${B.map(b=>`<div class="badge ${b[2]?"":"off"}"><div class="bi">${b[0]}</div>${b[1]}</div>`).join("")}</div>`};
+
+/* ---- SPORT & VIE ---- */
+const BAG=["💻 iPad + chargeur + batterie externe","🎧 Écouteurs / bouchons d’oreille","📓 Petit carnet + 1 stylo","🍱 Box repas + couverts","🍎 Collation (fruit, amandes, barre)","💧 Gourde","🪪 Carte étudiante + pièce d’identité (+ notif Crous pour le Pass BnF)","🎟️ Ticket Bpi réservé (si Bpi, avant 20h)","🧥 Pull (les salles sont froides)","💪 Affaires de sport (si salle)"];
+V.sport=()=>{const t=todayK(),mon=(()=>{const d=dOf(t);d.setDate(d.getDate()-((d.getDay()+6)%7));return d})();const week=[];for(let i=0;i<7;i++){const d=new Date(mon);d.setDate(mon.getDate()+i);week.push(kOf(d))}
+ const done=week.filter(k=>S.days[k]&&S.days[k].sportDone).length,bag=S.bag[t]||{};
+ return`<div class="card"><h2>💪 Salle de sport — On Air</h2><div class="small">Objectif : <b>3 séances / semaine</b>, idéalement 8h00 → 9h00 avant la BU. Si tu n’y vas pas : tant pis, on recommence le lendemain.</div>
+ <div class="dots" style="margin-top:10px">${week.map(k=>`<div class="dot ${S.days[k]&&S.days[k].sportDone?"on":""}" style="cursor:pointer" onclick="D('${k}').sportDone=!(S.days['${k}']&&S.days['${k}'].sportDone);save();render()">${["L","M","M","J","V","S","D"][(dOf(k).getDay()+6)%7]}</div>`).join("")}</div>
+ <div style="margin-top:8px;font-weight:800">${done>=3?"🏆 3/3 cette semaine, incroyable !":`${done}/3 cette semaine ${done?"— continue 🔥":"— la 1re séance est la plus dure 💜"}`}</div>
+ <div class="box tip small" style="margin-top:8px">⚠️ <b>Pass’Sport (50 € boursière)</b> : utilisable jusqu’au 31 décembre 2026. Passe à On Air avant et demande s’ils peuvent le déduire de tes prochaines mensualités.</div></div>
+ <div class="card"><h2>🌙 Sommeil</h2><div class="tl"><div class="ev">22h30 : écran off, sac prêt</div><div class="ev">23h00 : dodo</div><div class="ev">7h30 (jour salle) ou 8h30 : réveil</div><div class="ev">Du 4 au 7 janvier : réveil 7h30 pour caler ton cerveau sur la convocation de 8h30.</div><div class="ev">Mal dormi ? Garde l’heure de réveil, passe en 🌧️ minimum, pas de sieste &gt; 20 min.</div></div></div>
+ <div class="card"><h2>🎒 Mon sac (aujourd’hui)</h2>${BAG.map((b,i)=>`<div class="todo ${bag[i]?"done":""}"><div class="ck ${bag[i]?"on":""}" onclick="S.bag['${t}']=S.bag['${t}']||{};S.bag['${t}'][${i}]=!S.bag['${t}'][${i}];save();render()">${bag[i]?"✓":""}</div><span class="tx">${b}</span></div>`).join("")}</div>
+ <div class="card"><h2>🍱 Idées de box pas chères (la veille)</h2><ul>
+ <li>🍝 Pâtes + thon + maïs + tomates cerises</li><li>🍚 Riz + œufs durs + légumes poêlés</li><li>🌯 Wraps poulet / crudités / fromage frais</li><li>🥗 Salade lentilles + feta + concombre</li><li>🍛 Grosse marmite de dahl ou chili le dimanche → 3 box</li><li>🥪 Plan B : sandwich maison + fruit + yaourt</li></ul></div>
+ <div class="card"><h2>💼 Concentration au travail (Medisup)</h2><ul><li>Au taf, tu travailles pour Medisup : pas de révision cachée, ça disperse.</li><li>Métro aller/retour = 1 série de QCM (prompt 🚇).</li><li>Pause = 5 QCM, pas Instagram 😉</li><li>Le soir : cours 🔁 déjà vus à la Bpi ou à la BnF, et c’est validé.</li></ul></div>`};
+
+/* ---- PENSE-BÊTE ---- */
+V.todo=()=>`<div class="card"><h2>📌 Pense-bête de fin d’année</h2>
+ <div class="row" style="flex-wrap:nowrap"><input id="td" placeholder="Ajouter un truc à ne pas oublier…" onkeydown="if(event.key==='Enter')addTodo()"><button class="btn pri" onclick="addTodo()">＋</button></div>
+ ${S.todo.map((x,i)=>`<div class="todo ${x.d?"done":""}"><div class="ck ${x.d?"on":""}" onclick="S.todo[${i}].d=!S.todo[${i}].d;save();render();if(S.todo[${i}].d)toast('✅ Une chose de moins !')">${x.d?"✓":""}</div><span class="tx" style="flex:1">${x.t}</span><button class="x" onclick="S.todo.splice(${i},1);save();render()">✕</button></div>`).join("")}</div>`;
+function addTodo(){const v=document.getElementById("td").value.trim();if(!v)return;S.todo.unshift({t:v,d:false});save();render()}
+
+/* ---- MÉTHODE ---- */
+V.method=()=>`<div class="card"><h2>🧠 Tes règles (décidées une fois pour toutes)</h2><div class="small mut">Tu n’as plus à décider : l’appli décide, tu exécutes.</div></div>
+ <div class="box vio"><b>1. Le sandwich de la journée</b><br>Matin = matière qui fait peur. Après-midi = matière plaisir. Soir = 2e matière peur, puis QCM.</div>
+ <div class="box met"><b>2. Le temps par cours</b><br>🆕 Nouveau : 50 min (35 min de fiche + 15 min de QCM). 🔁 Déjà vu : 25 min. Le minuteur sonne → tu passes au suivant.</div>
+ <div class="box tip"><b>3. Les détails</b><br>Tu lis une fois, tu fais les QCM, et ce sont les QCM qui te montrent les détails à apprendre.</div>
+ <div class="box lie"><b>4. Le carnet (c’est tranché)</b><br>Pas de notes pendant la lecture. Le carnet = parking à pensées + 3 mots-clés en 1 min à la fin du cours.</div>
+ <div class="box att"><b>5. Changer de cours, c’est obligatoire</b><br>Après 2 cours de la même matière → on change. Un cours t’ennuie depuis 25 min → 📝 et tu passes.</div>
+ <div class="box vio"><b>6. La journée minimum existe</b><br>Fatiguée ? 3 cours = journée validée ✓.</div>
+ <div class="box met"><b>7. Le prof d’abord</b><br>Tu suis le plan du prof (noms des cours dans 📚). La ronéo complète, elle ne remplace pas.</div>
+ <div class="box tip"><b>8. Le téléphone</b><br>Face cachée dans le sac pendant les 50 min. Mode Concentration « Révisions ».</div>
+ <div class="box lie"><b>9. La vitesse se travaille</b><br>Dès qu’une matière est finie : séries de 15 QCM chronométrées (🩺). Objectif : 40 s par QCM, 35 s en respi.</div>
+ <div class="box att"><b>10. Les 5 niveaux</b><br>📝 fiche → ✍️ QCM → 🔁 QCM refaits → ✅ je connais → 🎯 annales. Objectif avant le 3 janvier : tout à 📝 minimum.</div>
+ <div class="card"><h2>💭 Sur le TDA</h2><div class="small">Ce que tu décris peut ressembler à un TDA, mais aussi au stress. Seul un médecin peut le dire. Après les partiels, parles-en au <b>service de santé universitaire de l’UPEC</b>. En attendant, cette appli est pensée pour ce fonctionnement : décisions déjà prises, blocs courts, récompenses visibles.</div></div>`;
+
+/* ---- PROGRÈS ---- */
+V.stats=()=>{const n=ALL.length,lu=ALL.filter(c=>stOf(c.id)>=1).length,ok=ALL.filter(c=>stOf(c.id)>=4).length,out=RANGE.filter(k=>S.days[k]&&S.days[k].out).length,stars=ALL.filter(c=>S.star[c.id]);
+ const cnt=[0,1,2,3,4,5].map(v=>ALL.filter(c=>stOf(c.id)===v).length);
+ return`<div class="kpi"><div style="background:linear-gradient(135deg,#ec4899,#8b5cf6)"><div class="big">${pct(lu,n)}%</div>cours lancés</div><div style="background:linear-gradient(135deg,#10b981,#059669)"><div class="big">${ok}</div>connus ✅</div><div style="background:linear-gradient(135deg,#f97316,#ef4444)"><div class="big">${out}</div>jours sortie 🚪</div><div style="background:linear-gradient(135deg,#3b82f6,#6366f1)"><div class="big">${Math.floor(S.min/60)}h${String(S.min%60).padStart(2,"0")}</div>de focus ⏱️</div><div style="background:linear-gradient(135deg,#06b6d4,#0ea5e9)"><div class="big">${S.res.length}</div>chronos examen 🩺</div></div>
+ <div class="card"><h2>🪜 Par niveau</h2>${STL.map((x,i)=>`<div class="row" style="justify-content:space-between;padding:4px 0"><span>${x} ${STN[i]}</span><b style="color:${i?STC[i]:"var(--mut)"}">${cnt[i]}</b></div>`).join("")}</div>
+ <div class="card"><h2>📊 Par matière</h2>${SUBJ.map(s=>{const st=subjStats(s.id);return`<div style="margin:12px 0"><div class="row" style="justify-content:space-between"><b>${s.e} ${s.n}</b><span class="small">${st.lu}/${st.n} lancés · ${st.ok} ✅</span></div><div class="pbar"><i style="width:${pct(st.pts,st.n*5)}%;background:${s.g}"></i></div></div>`}).join("")}</div>
+ <div class="card"><h2>⭐ Cours à revoir (${stars.length})</h2>${stars.length?stars.map(c=>itemHTML(c.id,{subj:1})).join(""):`<div class="small mut">Aucune étoile pour l’instant. Mets ☆ → ⭐ sur les cours flous.</div>`}</div>`};
+
+/* ---- RÉGLAGES ---- */
+V.set=()=>`<div class="card"><h2>🌙 Apparence</h2><div>${Object.keys(THL).map(x=>`<span class="chip ${S.set.theme===x?"on":""}" onclick="S.set.theme='${x}';save();applyTheme();render()">${THL[x]}</span>`).join("")}</div><div class="small mut" style="margin-top:6px">« Auto » suit le réglage clair/sombre de ton iPad.</div></div>
+ <div class="card"><h2>🏁 Finir tous les cours avant…</h2><div>${[["2026-12-27","27 déc. 🚀🚀"],["2026-12-29","29 déc. 🚀"],["2026-12-31","31 déc. ✅"],["2027-01-03","3 janv."]].map(x=>`<span class="chip ${S.set.target===x[0]?"on":""}" onclick="S.set.target='${x[0]}';save();render()">${x[1]}</span>`).join("")}</div><div class="small mut" style="margin-top:6px">Plus c’est tôt, plus tu auras de jours de chronos et d’épreuves blanches.</div></div>
+ <div class="card"><h2>🎟️ Pass BnF</h2><span class="chip ${S.set.bnf?"on":""}" onclick="S.set.bnf=!S.set.bnf;save();render()">${S.set.bnf?"✅ J’ai mon Pass BnF":"☐ Pas encore"}</span></div>
+ <div class="card"><h2>💾 Sauvegarde</h2><div class="small mut">Ta progression est enregistrée sur cet appareil. Pour la transférer : copie ton code, puis colle-le sur l’autre appareil.</div>
+ <div class="row" style="margin-top:8px"><button class="btn pri" onclick="exportCode()">📋 Copier mon code</button><button class="btn" onclick="importCode()">📥 Coller un code</button></div><textarea id="imp" placeholder="Colle ton code ici puis touche « Coller un code »" style="margin-top:8px"></textarea></div>
+ <div class="card"><h2>📲 Écran d’accueil</h2><ol class="small"><li>Télécharge ce fichier (index.html).</li><li>Safari → github.com/tyolenegbaguidi-maker/revisions → Add file → Upload files → choisis index.html → Commit changes.</li><li>2 min plus tard : ouvre tyolenegbaguidi-maker.github.io/revisions/ → Partager → « Sur l’écran d’accueil ».</li><li>Ouvre toujours l’appli depuis l’icône.</li></ol></div>
+ <div class="card"><h2>🧹 Réinitialiser</h2><button class="btn org" onclick="if(confirm('Tout effacer ? (cours cochés, planning, notes)')){try{localStorage.removeItem(KEY)}catch(e){}MEM=null;location.reload()}">Tout remettre à zéro</button></div>`;
+function exportCode(){try{copyTxt(btoa(unescape(encodeURIComponent(JSON.stringify(S)))))}catch(e){toast("Erreur de copie")}}
+function importCode(){try{const v=document.getElementById("imp").value.trim();const o=JSON.parse(decodeURIComponent(escape(atob(v))));S=Object.assign(S,o);save();applyTheme();toast("✅ Progression importée !");render()}catch(e){toast("Code invalide 😕")}}
+
+/* ============ LANCEMENT ============ */
+document.getElementById("hsub").textContent="Ton coach perso · "+nice(todayK());
+applyTheme();
+render();
+</script>
+<script src="/cdn-cgi/scripts/7d0fa10a/cloudflare-static/rocket-loader.min.js" data-cf-settings="a6b63643947cc036a5a15077-|49" defer></script></body>
+</html>
